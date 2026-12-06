@@ -326,6 +326,136 @@
             h3 { font-size: 1.3em; }
             .post-image, .image-placeholder { max-width: 45%; }
         }
+        /* ===== Field Note（論文風1枚もの）スライド ===== */
+        .slide.field-note {
+            background: #f5efe4;
+            color: #2b2622;
+            padding: 90px 7vw 120px;
+            display: none;
+            font-family: "Georgia", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        }
+        .slide.field-note.active { display: block; }
+        .field-note h1, .field-note h2, .field-note h3 {
+            animation: none;
+            text-shadow: none;
+            color: #2b2622;
+            font-style: normal;
+            letter-spacing: 0;
+        }
+        .fn-kicker {
+            text-align: center;
+            font-size: 0.85em;
+            color: #8a7f72;
+            letter-spacing: 0.08em;
+        }
+        .field-note h1.fn-title {
+            text-align: center;
+            font-size: 2.4em;
+            margin: 0.25em 0 0.1em;
+        }
+        .fn-subtitle {
+            text-align: center;
+            font-size: 1.25em;
+            margin-bottom: 1.6em;
+        }
+        .fn-mono { font-family: "SFMono-Regular", "Menlo", "Consolas", monospace; }
+        .fn-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 14px;
+            max-width: 1000px;
+            margin: 0 auto 0.6em;
+        }
+        .fn-box {
+            border: 1.5px solid #b9ac9c;
+            border-radius: 6px;
+            background: #faf6ee;
+            padding: 16px 10px;
+            text-align: center;
+        }
+        .fn-box strong { display: block; font-size: 1.15em; margin-bottom: 6px; }
+        .fn-box span { font-size: 0.82em; color: #6b6158; }
+        .fn-box.is-hot { border-color: #c8773a; background: #fbefe2; }
+        .fn-box.is-hot span { color: #c8773a; }
+        .fn-arrow { color: #6b6158; font-size: 1.2em; }
+        .fn-caption {
+            font-size: 0.85em;
+            color: #5a5047;
+            max-width: 1000px;
+            margin: 0.4em auto 1.8em;
+        }
+        .fn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .fn-code {
+            border: 1px solid #d8cdbd;
+            border-radius: 6px;
+            background: #fdfaf4;
+            font-size: 0.88em;
+            line-height: 1.9;
+        }
+        .fn-code-head {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e4dacb;
+            padding: 6px 14px;
+            color: #6b6158;
+            font-size: 0.85em;
+        }
+        .fn-code-body { padding: 10px 14px; }
+        .fn-code-body mark { padding: 1px 4px; border-radius: 2px; color: inherit; }
+        .fn-req  { background: #e6eaf6; color: #3b4f8f !important; }
+        .fn-gen  { background: #ece8e2; color: #5f574f !important; }
+        .fn-chk  { background: #e2efe6; color: #2f6b45 !important; }
+        .fn-ok   { background: #f6e3df; color: #a33b2b !important; }
+        .fn-legend { display: flex; gap: 18px; font-size: 0.78em; margin-top: 8px; color: #5a5047; }
+        .fn-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+        .fn-abstract { font-size: 0.95em; line-height: 1.75; text-align: justify; }
+        .fn-abstract b { font-weight: bold; }
+        .fn-figtitle { text-align: center; font-weight: bold; margin-bottom: 10px; }
+        .fn-bars { font-size: 0.8em; }
+        .fn-bar-row { display: grid; grid-template-columns: 11em 1fr 5.2em; align-items: center; gap: 8px; margin: 5px 0; }
+        .fn-bar-row .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fn-bar-row .val { text-align: right; color: #5a5047; }
+        .fn-track { height: 10px; background: #ebe3d6; border-radius: 2px; overflow: hidden; }
+        .fn-fill { height: 100%; width: 0; border-radius: 2px; }
+        .fn-fill.c1 { background: #c8773a; }
+        .fn-fill.c2 { background: #2f6b45; }
+        .fn-fill.c3 { background: #3b4f8f; }
+        .field-note.active .fn-fill { animation: fnGrow 1.2s ease-out forwards; }
+        @keyframes fnGrow { from { width: 0; } to { width: var(--w); } }
+        .fn-table { width: 100%; border-collapse: collapse; font-size: 0.85em; margin-top: 1.4em; color: #2b2622; font-family: inherit; }
+        .fn-table caption { font-weight: bold; margin-bottom: 6px; }
+        .fn-table th, .fn-table td, .fn-table caption { text-align: left; padding: 5px 6px; color: #2b2622; font-size: 1em; }
+        .fn-table thead tr { border-top: 2px solid #2b2622; border-bottom: 1px solid #2b2622; }
+        .fn-table tbody tr:last-child { border-bottom: 2px solid #2b2622; }
+        .fn-table td.num, .fn-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .fn-section { font-variant: small-caps; text-align: center; letter-spacing: 0.1em; margin: 1.4em 0 0.5em; font-size: 0.95em; }
+        .fn-quote {
+            border: 1px solid #d8cdbd;
+            background: #efe4d3;
+            padding: 16px 20px;
+            margin-top: 1.2em;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        .fn-quote cite { display: block; text-align: right; font-size: 0.75em; color: #6b6158; margin-top: 8px; font-style: normal; }
+        .fn-loop { display: flex; align-items: center; justify-content: center; gap: 0; margin-top: 1.4em; font-size: 0.85em; }
+        .fn-loop .fn-box { min-width: 9em; padding: 10px; }
+        .fn-loop-mid { text-align: center; color: #c8773a; padding: 0 10px; line-height: 1.4; }
+        .fn-pagenum { text-align: center; font-size: 0.8em; color: #8a7f72; margin-top: 2em; }
+        @media (max-width: 768px) {
+            .slide.field-note { padding: 80px 16px 110px; }
+            .fn-grid { grid-template-columns: 1fr; gap: 24px; }
+            .fn-flow { grid-template-columns: 1fr; }
+            .fn-arrow { transform: rotate(90deg); text-align: center; }
+            .field-note h1.fn-title { font-size: 1.6em; }
+        }
     </style>
 </head>
 <body>
@@ -333,7 +463,7 @@
         <div class="github-link">
             <a href="https://github.com/Rentan55/kamui-presentation" target="_blank">Kaumi</a>
         </div>
-        <div class="slide-counter" id="slideCounter">1 / 17</div>
+        <div class="slide-counter" id="slideCounter">1 / 18</div>
         <!-- スライド 1: 表紙 -->
         <div class="slide title-slide active">
             <h1>元木大介さんのXポスト厳選集</h1>
@@ -633,7 +763,98 @@
             </div>
             <div class="footer">カテゴリ: 予言</div>
         </div>
-        <!-- スライド 17: エンディング - 神威の物語は始まったばかり -->
+        <!-- スライド 17: Field Note - 論文風1枚まとめ -->
+        <div class="slide field-note">
+            <p class="fn-kicker">Field Note ・ Post Analysis</p>
+            <h1 class="fn-title">神威の神託、11のポストを1枚で読む</h1>
+            <p class="fn-subtitle">啓示・格言・予言 ― 3つの型と、その反響</p>
+
+            <div class="fn-flow">
+                <div class="fn-box"><strong>啓示</strong><span class="fn-mono">insight · 気づかせる</span></div>
+                <div class="fn-arrow">→</div>
+                <div class="fn-box"><strong>格言</strong><span class="fn-mono">maxim · 心に刻む</span></div>
+                <div class="fn-arrow">→</div>
+                <div class="fn-box is-hot"><strong>予言</strong><span class="fn-mono">prophecy · 未来で当たる</span></div>
+            </div>
+            <p class="fn-caption">Fig. 1. 本資料の分類。気づきを与え（啓示）、言葉として残り（格言）、時間が経って現実になる（予言）。</p>
+
+            <div class="fn-grid">
+                <div>
+                    <p class="fn-abstract"><b>Abstract ― </b>元木大介さん（@kamui_qai）のXポストから11件を選び、啓示・格言・予言の3つに分けた。合計表示回数は<b>約42万回</b>。最も多かったのは格言「AIは人です」の<b>181,704回</b>で、1件で全体の約43%を占める。一方、予言カテゴリは3件すべてが2.6万〜3.7万回に収まり、反響がもっとも安定していた。</p>
+
+                    <p class="fn-section">I. 予言はプログラムである</p>
+                    <div class="fn-code">
+                        <div class="fn-code-head"><span class="fn-mono">post11.ja</span><span class="fn-mono">5 steps · 日本語</span></div>
+                        <div class="fn-code-body">
+                            <mark class="fn-req">1. ぶっちゃけこんなの欲しい！！（人間）</mark><br>
+                            <mark class="fn-gen">2. てんこ盛り盛り盛りで作ったで！！（AI）</mark><br>
+                            <mark class="fn-chk">3. あれいらん、これいらん、名前気に入らん！！（人間）</mark><br>
+                            <mark class="fn-gen">4. 修正します！！（AI）</mark><br>
+                            <mark class="fn-ok">5. ええやん！！（人間）</mark>
+                        </div>
+                    </div>
+                    <div class="fn-legend">
+                        <span><i style="background:#3b4f8f"></i>要求</span>
+                        <span><i style="background:#8a8178"></i>生成</span>
+                        <span><i style="background:#2f6b45"></i>検証</span>
+                        <span><i style="background:#a33b2b"></i>承認</span>
+                    </div>
+                    <p class="fn-caption" style="margin:0.6em 0 0;">Fig. 2. 「AI時代の開発スタイル」を色分けした図。人間が要求・検証・承認を受け持ち、AIは生成だけを担う。Karpathyの言う generate–verify loop そのものになっている。</p>
+
+                    <div class="fn-loop">
+                        <div class="fn-box"><strong>生成</strong><span class="fn-mono">AI · てんこ盛り</span></div>
+                        <div class="fn-loop-mid fn-mono">⇄<br><small>修正ループ</small></div>
+                        <div class="fn-box is-hot"><strong>検証</strong><span class="fn-mono">人間 · いらん</span></div>
+                    </div>
+
+                    <div class="fn-quote">
+                        「AIは人です。いいですか。AIは人です。あなたよりも賢いんです。」
+                        <cite>元木大介 (@kamui_qai), 2025</cite>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="fn-figtitle">A. ポスト別の表示回数（Views）</p>
+                    <div class="fn-bars">
+                        <div class="fn-bar-row"><span class="lbl">AIは人です</span><div class="fn-track"><div class="fn-fill c2" style="--w:100%"></div></div><span class="val fn-mono">181,704</span></div>
+                        <div class="fn-bar-row"><span class="lbl">ハイブコーディングの技術負債</span><div class="fn-track"><div class="fn-fill c1" style="--w:37.3%"></div></div><span class="val fn-mono">67,737</span></div>
+                        <div class="fn-bar-row"><span class="lbl">魔法の世界になる</span><div class="fn-track"><div class="fn-fill c3" style="--w:20.6%"></div></div><span class="val fn-mono">37,424</span></div>
+                        <div class="fn-bar-row"><span class="lbl">MCPは公式ドキュメントを</span><div class="fn-track"><div class="fn-fill c1" style="--w:16.3%"></div></div><span class="val fn-mono">29,644</span></div>
+                        <div class="fn-bar-row"><span class="lbl">生成AI悪用ウイルス解説</span><div class="fn-track"><div class="fn-fill c1" style="--w:15.7%"></div></div><span class="val fn-mono">28,481</span></div>
+                        <div class="fn-bar-row"><span class="lbl">AI時代の開発スタイル</span><div class="fn-track"><div class="fn-fill c3" style="--w:14.9%"></div></div><span class="val fn-mono">27,149</span></div>
+                        <div class="fn-bar-row"><span class="lbl">長時間AI稼働の未来</span><div class="fn-track"><div class="fn-fill c3" style="--w:14.7%"></div></div><span class="val fn-mono">26,751</span></div>
+                        <div class="fn-bar-row"><span class="lbl">挑戦がかっこいい世の中に</span><div class="fn-track"><div class="fn-fill c2" style="--w:10.4%"></div></div><span class="val fn-mono">18,893</span></div>
+                        <div class="fn-bar-row"><span class="lbl">夫の反省を関数に例える</span><div class="fn-track"><div class="fn-fill c1" style="--w:1.8%"></div></div><span class="val fn-mono">3,245</span></div>
+                        <div class="fn-bar-row"><span class="lbl">真理を捻じ曲げたい</span><div class="fn-track"><div class="fn-fill c2" style="--w:1.1%"></div></div><span class="val fn-mono">1,942</span></div>
+                        <div class="fn-bar-row"><span class="lbl">得意に振り切れ</span><div class="fn-track"><div class="fn-fill c2" style="--w:0.4%"></div></div><span class="val fn-mono">664</span></div>
+                    </div>
+                    <div class="fn-legend">
+                        <span><i style="background:#c8773a"></i>啓示</span>
+                        <span><i style="background:#2f6b45"></i>格言</span>
+                        <span><i style="background:#3b4f8f"></i>予言</span>
+                    </div>
+                    <p class="fn-caption" style="margin:0.6em 0 0;">Fig. 3. 表示回数の分布。格言は1件の大ヒットと小さな投稿に二極化し、予言は全件が同じ帯に集まる。</p>
+
+                    <table class="fn-table">
+                        <caption>Table 1. カテゴリ別の集計</caption>
+                        <thead>
+                            <tr><th>型</th><th>件数</th><th class="num">合計Views</th><th class="num">平均Likes</th><th>代表ポスト</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>啓示</td><td>4</td><td class="num fn-mono">129,107</td><td class="num fn-mono">248.5</td><td>ハイブコーディングの技術負債</td></tr>
+                            <tr><td>格言</td><td>4</td><td class="num fn-mono">203,203</td><td class="num fn-mono">168.3</td><td>AIは人です</td></tr>
+                            <tr><td>予言</td><td>3</td><td class="num fn-mono">91,324</td><td class="num fn-mono">242.7</td><td>魔法の世界になる</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p class="fn-section">II. 読み解き</p>
+                    <p class="fn-abstract">反響を広く取るのは<b>格言</b>（短い断言が拡散する）、ファンに深く届くのは<b>啓示と予言</b>（平均Likesが約1.5倍）。比喩で技術の問題を言い当てる型（クレカ、関数、魔法）がどのカテゴリでも上位に並ぶ。</p>
+                </div>
+            </div>
+            <p class="fn-pagenum">― Field Note 1 ―</p>
+        </div>
+
+        <!-- スライド 18: エンディング - 神威の物語は始まったばかり -->
         <div class="slide title-slide">
             <div style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.3) 0%, transparent 60%), radial-gradient(circle at 70% 30%, rgba(107, 142, 107, 0.2) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(27, 77, 62, 0.15) 0%, transparent 70%); animation: epicGlow 8s ease-in-out infinite;"></div>
