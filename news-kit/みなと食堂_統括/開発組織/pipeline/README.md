@@ -6,17 +6,15 @@
 ## 中身
 
 ```
-05_品質・統合/
+開発組織/pipeline/
   README.md              このファイル（使い方）
   DESIGN.md              統合設計（台本の形式・契約・テスト計画）
-  pipeline/
-    build.py             台本の検証（check）と MP4 書き出し（build）
-    test_build.py        テスト
-    vendor/              メンバー1・2のツール（送られてきたまま。詳細は vendor/README.md）
-  examples/
-    script.example.json      動作確認用の台本（素材なし・単色カードのみ）
-    script.html-demo.json    HTML 撮影のデモ（Playwright が必要）
-    assets/sample-scene.html デモ用の HTML 画面
+  build.py               台本の検証（check）と MP4 書き出し（build）
+  tts.py                 ナレーション読み上げ（pyopenjtalk が入っているときだけ動く）
+  test_build.py          テスト
+  vendor/                メンバー1〜3のツール（送られてきたまま。詳細は vendor/README.md）
+  examples/              動作確認用の台本とデモ素材
+  .gitignore             out/ などを Git の対象外にする
 ```
 
 ## 必要なもの
@@ -26,14 +24,14 @@
 
 ## 使い方
 
-`pipeline/` フォルダで実行します。
+このフォルダ（pipeline/）で実行します。
 
 ```bash
 # 台本の検証（問題があれば場所と内容を表示）
-python3 build.py check ../examples/script.example.json
+python3 build.py check examples/script.example.json
 
 # 台本から MP4 を書き出し
-python3 build.py build ../examples/script.example.json -o ../out/example.mp4
+python3 build.py build examples/script.example.json -o out/example.mp4
 
 # テスト（ffmpeg が必要）
 python3 -m unittest -v test_build.py
@@ -105,3 +103,19 @@ python3 -m unittest -v test_build.py
 ## 公開について
 
 完成した MP4 は**公開前に人の OK が必要**です（CLAUDE.md）。出力先の `out/` は Git に含めません。
+
+## ライセンス（同梱していないもの・利用者が確認するもの）
+
+このリポジトリに含むのは、ソースコード・テスト・README のみです。以下は同梱していません。
+
+| 対象 | 扱い | 必要な表記・確認 |
+|---|---|---|
+| Mei（読み上げの声、HTS Voice） | 利用者が別途入手 | CC BY 3.0。クレジット表記が必要（要確認） |
+| Noto Sans JP（字幕・テロップのフォント） | 利用者が別途入手 | SIL Open Font License 1.1。商用・公開可 |
+| ffmpeg | 利用者が別途インストール | ビルドにより GPL / LGPL が変わる。配布時は自分のビルドの条件を確認 |
+| VOICEVOX | 使う場合のみ・利用者が別途入手 | キャラクターごとに規約が違う。利用者が規約を確認 |
+| DOVA-SYNDROME（BGM） | 使う場合のみ・利用者が別途入手 | 音楽主体の配信や再配布は禁止。利用者が規約を確認 |
+| Playwright / Chromium | 利用者が別途インストール | 各ライセンスに従う |
+
+- 生成した MP4・WAV・PNG は、このリポジトリに含めない（out/ は Git の対象外）。
+- 公開前に人の OK が必要（CLAUDE.md）。

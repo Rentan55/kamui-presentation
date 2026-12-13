@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """統合パイプラインのテスト（標準 unittest）。
 
-実行: python3 -m unittest -v test_build.py   （pipeline/ フォルダで実行）
+実行: python3 -m unittest -v test_build.py   （このフォルダで実行）
 ffmpeg / ffprobe が必要。
 """
 import json
@@ -15,7 +15,7 @@ import build
 import make_telop_srt as telop  # メンバー2のツール（vendor/member2_telop）
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXAMPLE = os.path.join(HERE, "..", "examples", "script.example.json")
+EXAMPLE = os.path.join(HERE, "examples", "script.example.json")
 
 
 def _make_asset(path, kind):
@@ -243,7 +243,7 @@ class HtmlSceneTest(unittest.TestCase):
     def test_html_demo_builds_with_expected_length(self):
         tmp = tempfile.mkdtemp()
         try:
-            script = build.load_script(os.path.join(HERE, "..", "examples", "script.html-demo.json"))
+            script = build.load_script(os.path.join(HERE, "examples", "script.html-demo.json"))
             out = os.path.join(tmp, "demo.mp4")
             build.build(script, out)
             expected = sum(s["duration"] for s in script["scenes"])
@@ -281,7 +281,7 @@ class ChartSceneTest(unittest.TestCase):
     def test_chart_demo_builds_with_expected_length(self):
         tmp = tempfile.mkdtemp()
         try:
-            script = build.load_script(os.path.join(HERE, "..", "examples", "script.chart-demo.json"))
+            script = build.load_script(os.path.join(HERE, "examples", "script.chart-demo.json"))
             out = os.path.join(tmp, "chart.mp4")
             build.build(script, out)
             expected = sum(s["duration"] for s in script["scenes"])

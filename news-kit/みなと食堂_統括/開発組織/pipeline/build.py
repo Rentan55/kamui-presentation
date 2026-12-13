@@ -7,7 +7,7 @@
 
 使い方:
   python3 build.py check examples/script.example.json
-  python3 build.py build examples/script.example.json -o ../out/example.mp4
+  python3 build.py build examples/script.example.json -o out/example.mp4
 
 統合の中身:
   - html（メンバー1の書き出し基盤 vendor/member1_export/scripts/render.mjs）:
