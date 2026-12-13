@@ -1,0 +1,126 @@
+<title>作業指示書 カレー</title>
+<meta name="claude:search" content="映像組織がカレーチームに出す3分料理動画の作業指示書。目的と制約、体制、工程の表、確定仕様、禁止事項、報告のしかたを1枚にまとめた文書ページ。白地に黒の文字と1色のアクセントで、表と見出しで読みやすく整理している。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #17140f);
+  --fg: light-dark(#1d1a16, #efe9df);
+  --muted: light-dark(#5e564c, #b3aa9c);
+  --accent: light-dark(#A0622D, #d99a62);
+  --line: light-dark(#ddd5c9, #3a342b);
+  --soft: light-dark(#f7f2ea, #221d16);
+}
+:root[data-theme=light]{ color-scheme: light; }
+:root[data-theme=dark]{ color-scheme: dark; }
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.7 "M PLUS Rounded 1c",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
+  padding:32px max(5vw,16px,env(safe-area-inset-right,0px)) 56px max(5vw,16px,env(safe-area-inset-left,0px));
+}
+main{max-width:960px;margin:0 auto}
+h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:700}
+h2{font-size:22px;line-height:1.4;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);font-weight:700}
+.meta{color:var(--muted);margin:0 0 20px;font-size:14px}
+ul{margin:0;padding-left:1.3em}
+li{margin:3px 0}
+.base{background:var(--soft);border-left:4px solid var(--accent);padding:10px 16px;border-radius:4px}
+.base li{margin:4px 0}
+.flow{list-style:none;margin:12px 0 0;padding:0;display:flex;align-items:stretch;gap:0}
+.flow li{flex:1;margin:0;position:relative;border:1px solid var(--accent);border-radius:4px;padding:6px 4px;text-align:center;font-size:13px;line-height:1.4;background:var(--bg)}
+.flow li b{display:block;color:var(--accent)}
+.flow li:not(:last-child){margin-right:16px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);width:16px;text-align:center;color:var(--accent);font-weight:700}
+@media (max-width:720px){
+  .flow{flex-direction:column}
+  .flow li{text-align:left;padding:6px 12px}
+  .flow li:not(:last-child){margin-right:0;margin-bottom:16px}
+  .flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}
+  h1{font-size:28px}
+}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.55}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{text-align:center}
+code{font-size:.92em;color:var(--accent)}
+</style>
+
+<main>
+<h1>作業指示書 カレー（映像組織 → カレーチーム）</h1>
+<p class="meta">版 v1 ／ 2026-12-13 ／ 発行: 映像組織 ／ 宛先: カレーチーム（パイロット。型が固まったら肉じゃが・オムライスにも同じ型で使う）</p>
+
+<h2>1. ユーザーの作業指示書（最上位の基準・原文のまま）</h2>
+<ul class="base">
+  <li><b>目的:</b> 初めて作る人が、3分で作り方が分かる動画</li>
+  <li><b>制約:</b> Claude だけで作る／外部の API・有料の生成サービスは使わない／絵も曲もプログラムで</li>
+  <li><b>完了条件:</b> 3分前後の動画が1本・字幕つき／絵コンテを先に見せて、ユーザーの OK のあとで素材へ／報告は日本語で</li>
+</ul>
+<ol class="flow" aria-label="工程の流れ">
+  <li><b>1</b>台本</li>
+  <li><b>2</b>絵コンテ</li>
+  <li><b>3</b>映像組織レビュー</li>
+  <li><b>4</b>ユーザー確認</li>
+  <li><b>5</b>素材</li>
+  <li><b>6</b>動画の組み立て</li>
+  <li><b>7</b>品質チェック</li>
+  <li><b>8</b>統括・ユーザー確認</li>
+</ol>
+
+<h2>2. 体制</h2>
+<ul>
+  <li>統括 ＞ 映像組織 ＞ カレーチーム。カレーチームへの指示は映像組織から出す。</li>
+  <li>Opus（映像組織・カレーのセッション）はディレクター役で、指示・レビュー・判断・報告だけを行う。</li>
+  <li>ファイルを作る・書き換える作業は、すべて Sonnet サブエージェント（Agent ツール、model: "sonnet"）が行う。並列で動かすときはバックグラウンドにする。</li>
+</ul>
+
+<h2>3. 工程と順番</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>工程</th><th>成果物</th><th>担当の Sonnet タスク名</th><th>完了の判定</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>台本 v2.1</td><td>cooking/curry/台本_v2.1.md（2人分）</td><td>台本 修正</td><td>7区分・180秒、各行が「秒数×4字」以内、用語の説明と火加減アイコンを反映、映像組織が OK</td></tr>
+<tr><td>2</td><td>絵コンテ</td><td>storyboard/絵コンテ.md、cut_XX.png（960×540）、末尾に素材一覧と用語の説明</td><td>絵コンテ &lt;区分&gt;（区分ごとに並列）、絵コンテ カット1</td><td>カット1を先に提出。全カットで合計180秒±5秒、外部素材0件</td></tr>
+<tr><td>3</td><td>映像組織レビュー</td><td>直しの指示</td><td>（映像組織）</td><td>映像組織が OK</td></tr>
+<tr><td>4</td><td>ユーザー確認</td><td>非公開 Artifact「絵コンテ カレー」（閲覧ページ storyboard/絵コンテ.html）</td><td>絵コンテ 閲覧ページ</td><td>ユーザーが OK（OK まで素材に着手しない）</td></tr>
+<tr><td>5</td><td>素材</td><td>料理固有の絵 art/、共通素材 C-TELOP・C-SE、BGM audio/bgm.py、字幕 subtitles/curry.srt</td><td>絵 &lt;素材ID&gt;、共通素材 C-TELOP、共通素材 C-SE、BGM 作曲、字幕 SRT</td><td>素材一覧の全行がそろう、仕様どおり</td></tr>
+<tr><td>6</td><td>動画の組み立て</td><td>curry_v1.mp4（字幕焼き込み）＋ SRT</td><td>動画 組み立て（ffmpeg）</td><td>1920×1080・30fps・H.264＋AAC 48kHz、180秒±5秒</td></tr>
+<tr><td>7</td><td>品質チェック</td><td>チェック結果の表</td><td>品質チェック</td><td>方針書の7項目（尺・構成・正確性・コツ・統一感・権利・安全）＋初めて作る人向けの観点がすべて OK</td></tr>
+<tr><td>8</td><td>統括・ユーザー確認</td><td>報告</td><td>（映像組織 → 統括）</td><td>ユーザーが OK</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4. 確定している仕様の要点</h2>
+<ul>
+  <li>画面 16:9（1920×1080）、30fps。分量は2人分。尺は3分前後（180秒を基準、±5秒）。</li>
+  <li>7区分: オープニング10秒／材料20秒／下ごしらえ30秒／調理70秒／時短カット15秒／盛り付け15秒／まとめ20秒（まとめの内訳は4秒／8秒／8秒）。</li>
+  <li>音声ナレーションはなし。台本のナレーション文は字幕として表示する。音は自作の BGM（全編一定、RMS −20dBFS 前後）と効果音だけ。</li>
+  <li>2段レイアウト: 字幕は最下段（y 900–1026、Medium 52px）、テロップ（通常・コツ・注意）はその上の段（y 770–880、Bold 64px）、数値は左上の枠（x 96–656・y 54–194）。絵の主役は y 750 より上。</li>
+  <li>字幕: 1枚の表示時間は「字数÷4秒」以上かつ最低2秒、1行15字・最大2行、文末の「。」は表示しない、0:00–0:04 は出さない。</li>
+  <li>絵・曲・効果音はすべてプログラム（Python の PIL・numpy、ffmpeg）で自作。絵は「絵の描き方ルール v1」（フラット、線 #4A2C1A、決まった配色、背景 #FFF8EC）に従う。BGM は共通BGM仕様 v1（100BPM・ハ長調・75小節、共通モチーフ、カレーはギター風＋シェイカーとキック）。</li>
+  <li>初めて作る人向け: 専門用語は字幕かテロップで一言説明する（共通の「用語の説明」を使う。例: 中火＝炎の先が鍋底に届く／アク＝浮いてくる灰色の泡）。火加減は炎の大きさのアイコン（弱・中・強）を左上の枠に必ず添える。手順を飛ばさない。</li>
+  <li>フォントは M PLUS Rounded 1c（OFL、GitHub google/fonts から取得）だけ取得してよい。</li>
+  <li>詳しい規約は cooking/common/映像組織_共通規約.md（v1.4）を参照。</li>
+</ul>
+
+<h2>5. 禁止事項</h2>
+<ul>
+  <li>外部の画像・音源・素材を使うこと（フォント M PLUS Rounded 1c を除く）</li>
+  <li>有料の生成（AI の画像・音楽・音声・動画）や外部 API を使うこと</li>
+  <li>push・PR・ブランチ削除・強制操作（ローカルコミットまで）</li>
+  <li>ユーザーが絵コンテに OK を出す前に、素材（本番の絵・BGM・効果音・字幕の焼き込み・共通素材）に着手すること</li>
+  <li>Opus が自分でファイルを作る・書き換えること</li>
+</ul>
+
+<h2>6. 報告のしかた</h2>
+<ul>
+  <li>ファイル名とコード以外は、すべて日本語で書く。</li>
+  <li>報告には、成果物を作った Sonnet タスク名と、コミットハッシュを添える。</li>
+  <li>報告先: 工程ごとの成果物とレビュー依頼は映像組織（session_01UrjLZGVPaDHKbx7ZPdFxxx）へ。ユーザーに見せるリンク（Artifact）は統括（session_01UrjLZHKCB2VqemADunsbig）と映像組織の両方へ。</li>
+  <li>判断に迷う点や仕様の矛盾は、台本・絵コンテの末尾に「映像組織への質問」として書き、報告で知らせる。</li>
+</ul>
+</main>
