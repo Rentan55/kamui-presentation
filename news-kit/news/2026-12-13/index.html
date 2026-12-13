@@ -113,7 +113,7 @@
 <main>
   <h1>みなと食堂ニュース 2026-12-13</h1>
   <p class="lead">映像組織が作った短い動画を、この1ページでまとめて見られます。</p>
-  <p class="credit">校閲前の確認版・一部仮画面。ナレーションは読み上げ（機械的な声）です。公開前に人のOKが必要です。</p>
+  <p class="credit">3本とも、動く図と字幕で構成した短いニュース動画です。theme-03 のナレーションは読み上げ音声です。</p>
 
   <!-- 動画ごとのブロック。完成したら pending を外し、video を有効にする -->
   <section class="item" id="theme-03">
@@ -141,8 +141,12 @@
       <li>pi CLI なら設定を変えずに約3秒で GLM-5.4 と会話できた。ただし実機での全体検証はまだ。</li>
     </ul>
     <div class="player">
-      <div class="pending">制作中</div>
+      <video controls preload="metadata" poster="theme-01.jpg">
+        <source src="theme-01.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="ja" label="日本語" src="theme-01.vtt">
+      </video>
     </div>
+    <p class="credit">字幕付き・音声なし（動く図と字幕で構成）</p>
     <p class="source">元記事：<a href="../theme-01-ai-tools.md">AIツールが増えすぎた問題をどう束ねるか</a></p>
   </section>
 
@@ -154,8 +158,12 @@
       <li>Theta は「重み空間」を扱う面白い研究だが、絶賛は言い過ぎ。第三者の再現待ち。</li>
     </ul>
     <div class="player">
-      <div class="pending">制作中</div>
+      <video controls preload="metadata" poster="theme-02.jpg">
+        <source src="theme-02.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="ja" label="日本語" src="theme-02.vtt">
+      </video>
     </div>
+    <p class="credit">字幕付き・音声なし（動く図と字幕で構成）</p>
     <p class="source">元記事：<a href="../theme-02-music-ai.md">音楽×AIの最前線を追う</a></p>
   </section>
 </main>
