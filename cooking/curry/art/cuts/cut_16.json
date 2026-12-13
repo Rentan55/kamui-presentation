@@ -1,0 +1,32 @@
+{
+ "cut": "cut_16",
+ "start": 102.0,
+ "end": 109.0,
+ "keyframes": [
+  {
+   "file": "cut_16_1.png",
+   "from": 102.0,
+   "to": 104.5
+  },
+  {
+   "file": "cut_16_2.png",
+   "from": 104.5,
+   "to": 106.5
+  },
+  {
+   "file": "cut_16_3.png",
+   "from": 106.5,
+   "to": 109.0
+  }
+ ],
+ "transition": "crossfade",
+ "crossfade_sec": 0.5,
+ "zoom": [
+  1.0,
+  1.08
+ ],
+ "zoom_center": [
+  1400,
+  688
+ ]
+}
