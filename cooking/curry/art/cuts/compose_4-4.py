@@ -18,11 +18,13 @@ def cu(name):
     a = tuple(int(v) for v in im.info['anchor'].split(','))
     return im.convert('RGBA'), a
 
-def put(base, im, anchor, pos, rot=0, scale=1.0, flip=False):
+def put(base, im, anchor, pos, rot=0, scale=1.0, flip=False, vflip=False):
     """im の anchor を base の pos に合わせて重ねる。rot は anchor 中心（反時計回りが正）。"""
     ax, ay = anchor
     if flip:
         im = im.transpose(Image.FLIP_LEFT_RIGHT); ax = im.width - ax
+    if vflip:
+        im = im.transpose(Image.FLIP_TOP_BOTTOM); ay = im.height - ay
     if scale != 1.0:
         im = im.resize((round(im.width*scale), round(im.height*scale)), Image.LANCZOS)
         ax, ay = ax*scale, ay*scale
@@ -66,6 +68,12 @@ def pot45(b, fire=None, lid=False):
     if fire:
         f, a = FIRE_45[fire]; put_com(b, f, a, BASE45)
 
+def zoom_crop(img, center, k):
+    """寄り：center を中心に 1/k の範囲を切り出して 1920x1080 に拡大（LANCZOS）。"""
+    w, h = round(W/k), round(H/k)
+    x0 = min(max(round(center[0]-w/2), 0), W-w); y0 = min(max(round(center[1]-h/2), 0), H-h)
+    return img.convert('RGB').crop((x0, y0, x0+w, y0+h)).resize((W, H), Image.LANCZOS)
+
 def save(img, cut, n):
     img.convert('RGB').save(os.path.join(HERE, '%s_%d.png' % (cut, n)))
 
@@ -107,15 +115,14 @@ def cut_11():
 # ================= cut_12 俯瞰 中火：水を注ぐ→沸騰 =================
 def cut_12():
     b = top_base('mid'); put_cu(b, 'CU-43_top.png', TOP_C)
-    put_cu(b, 'CU-44_top.png', (1000, 470)); save(b, 'cut_12', 1)
+    put_cu(b, 'CU-44_top.png', (1000, 490)); save(b, 'cut_12', 1)
     b = top_base('mid'); put_cu(b, 'CU-45_boil_top.png', TOP_C); save(b, 'cut_12', 2)
     spec('cut_12', 82.0, 87.0, [(82.0, 84.5), (84.5, 87.0)], [1.00, 1.05], TOP_C)
 
-def steam45(b, n, xs=(860, 1070), y=232):
-    for k, x in enumerate(xs):
-        nm = 'C-STEAM_steam_s_%d.png' % (1 + (n + k) % 2)
-        a = (119, 166) if nm.endswith('_1.png') else (123, 166)
-        put_com(b, nm, a, (x, y))
+def steam45(b, n, x=960, y=268):
+    nm = 'C-STEAM_steam_s_%d.png' % (1 + n % 2)
+    a = (119, 166) if nm.endswith('_1.png') else (123, 166)
+    put_com(b, nm, a, (x, y), scale=0.7)
 
 # ================= cut_13 45度 中火：アクをお玉ですくう =================
 def cut_13():
@@ -142,23 +149,40 @@ def cut_14():
 POTATO_AT = (945, 300)
 def cut_15():
     Image.open(os.path.join(CU, 'CU-49.png')).convert('RGB').save(os.path.join(HERE, 'cut_15_1.png'))
-    for n, tip in ((2, (995, 266)), (3, (948, 304))):
+    for n, tip in ((2, (985, 280)), (3, (948, 304))):
         b = b45_base(); pot45(b, 'weak')
         put_cu(b, 'CU-45_calm_45.png', CONT45)
         put_cu(b, 'CU-48_potato.png', POTATO_AT, scale=0.66)
         put_cu(b, 'CU-48_skewer.png', tip)
         steam45(b, n)
+        b = zoom_crop(b, (980, 400), 1.35)
         save(b, 'cut_15', n)
     spec('cut_15', 97.0, 102.0, [(97.0, 98.0), (98.0, 100.0), (100.0, 102.0)], [1.00, 1.12], (950, 300))
 
 # ================= cut_16 45度：ふたを取る→火を止める→消えたバーナー =================
 LID_REST = (1450, 215)
 def cut_16():
+    # 1) ふたを手でつまんで持ち上げる（炎はまだ弱火）。ふたは鍋の後ろ側（右上）へ
     b = b45_base('on')
-    put_com(b, 'C-POT_lid_45.png', (288, 140), LID_REST)      # ふたは画面右上に置く
     pot45(b, 'weak'); put_cu(b, 'CU-45_calm_45.png', CONT45)
-    save_lid_hand = None
+    LID1 = (1130, 262)
+    put_com(b, 'C-POT_lid_45.png', (288, 140), LID1)
+    put_com(b, 'C-HAND_chopsticks_grip.png', (635, 46), (LID1[0]-5, LID1[1]-112), flip=True)
     save(b, 'cut_16', 1)
+    # 2) ふたは右上に置いた。つまみに手を添えて OFF に回す（炎が消える）
+    b = b45_base(None)
+    put_com(b, 'C-POT_lid_45.png', (288, 140), LID_REST)
+    pot45(b, None); put_cu(b, 'CU-45_calm_45.png', CONT45)
+    put_com(b, 'C-BG-STOVE-45_knob_off.png', (52, 66), (1400, 688))
+    put_com(b, 'C-HAND_knob_turn.png', (133, 92), (1400, 688), vflip=True)
+    save(b, 'cut_16', 2)
+    # 3) 火が消えたバーナー（炎なし・細い煙）
+    b = b45_base(None)
+    put_com(b, 'C-POT_lid_45.png', (288, 140), LID_REST)
+    pot45(b, None); put_cu(b, 'CU-45_calm_45.png', CONT45)
+    put_com(b, 'C-BG-STOVE-45_knob_off.png', (52, 66), (1400, 688))
+    put_cu(b, 'CU-51_wisp.png', (715, 560), scale=0.7); put_cu(b, 'CU-51_wisp.png', (1215, 556), scale=0.7)
+    save(b, 'cut_16', 3)
     spec('cut_16', 102.0, 109.0, [(102.0, 104.5), (104.5, 106.5), (106.5, 109.0)], [1.00, 1.08], (1400, 688))
 
 # ================= cut_17 俯瞰 火なし：ルウを割り入れる→溶かす =================
@@ -174,10 +198,10 @@ def cut_18():
     b = b45_base('on'); pot45(b, None); put_cu(b, 'CU-53_45.png', CONT45)
     f, a = FIRE_45['weak']; put_com(b, f, a, (BASE45[0], BASE45[1]+30), scale=0.55)
     put_cu(b, 'CU-51_spark.png', (800, 560)); put_cu(b, 'CU-51_spark.png', (1130, 548), scale=0.8)
-    save(b, 'cut_18', 1)
+    save(zoom_crop(b, (960, 470), 1.5), 'cut_18', 1)
     b = b45_base('on'); pot45(b, 'weak'); put_cu(b, 'CU-53_45.png', CONT45)
-    save(b, 'cut_18', 2)
-    spec('cut_18', 116.0, 123.0, [(116.0, 118.5), (118.5, 123.0)], [1.00, 1.12], (960, 520))
+    save(zoom_crop(b, (960, 470), 1.5), 'cut_18', 2)
+    spec('cut_18', 116.0, 123.0, [(116.0, 118.5), (118.5, 123.0)], [1.00, 1.12], (960, 540))
 
 # ================= cut_19 俯瞰 弱火：底から混ぜる =================
 def cut_19():

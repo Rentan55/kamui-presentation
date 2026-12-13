@@ -308,7 +308,6 @@ def main():
     d = (-0.80, 0.60)
     T = (C[0] + 118*d[0], C[1] + 118*d[1])
     # カップ（上から見た丸いカップ。注ぎ口は左下）
-    handle = [(C[0]+r*0.62+10*math.cos(a), C[1]-r*0.62+10*math.sin(a)) for a in []]
     arc = []
     for a in _lin(-80, 100, 20):
         aa = math.radians(a)
@@ -336,11 +335,11 @@ def main():
     solid(mask_of(band), WATER); stroke(L, DW); stroke(Rr, DW)
     stroke([L[-1], Rr[-1]], DW)
     # 波紋
-    rip = ell_pts(R[0], R[1], 66, 66, 0, 80)
+    rip = ell_pts(R[0], R[1], 46, 46, 0, 80)
     solid(mask_of(rip), WATER); stroke(rip, DW, closed=True)
-    stroke(ell_pts(R[0], R[1], 42, 42, 0, 60), 4, WHITE, closed=True)
-    stroke(ell_pts(R[0], R[1], 20, 20, 0, 40), 4, WHITE, closed=True)
-    for (dx, dy, rr) in ((-70, -40, 6), (74, -30, 5), (-50, 62, 5)):   # しぶき
+    stroke(ell_pts(R[0], R[1], 28, 28, 0, 60), 4, WHITE, closed=True)
+    stroke(ell_pts(R[0], R[1], 12, 12, 0, 40), 4, WHITE, closed=True)
+    for (dx, dy, rr) in ((-52, -34, 5), (56, -26, 4), (-38, 48, 4)):   # しぶき
         draw_dot(R[0]+dx, R[1]+dy, rr, WATER)
     finish('CU-44_top.png', R)
 if __name__ == '__main__': main()

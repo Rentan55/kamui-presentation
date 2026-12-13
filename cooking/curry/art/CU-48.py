@@ -315,10 +315,10 @@ def main():
         stroke(smooth([(cx+x0, cy+y0), ((x0+x1)/2+cx, (y0+y1)/2+cy+2), (cx+x1, cy+y1)], False, 6), DW, dark(POTATO, 0.85))
     finish('CU-48_potato.png', (cx, cy-10))
     new_canvas(800, 800); sx = sy_ = 400
-    pts = smooth([(0, 0), (40, -5), (290, -5), (296, 0), (290, 5), (40, 5)], True, 6)
+    pts = smooth([(0, 0), (40, -5), (250, -5), (256, 0), (250, 5), (40, 5)], True, 6)
     pts = [(sx+x, sy_+y) for x, y in pts]
     drop_shadow(pts, (5, 6))
     shape(pts, WOOD, dark(WOOD), hl=False, off=(2, 2), line_w=DW)
-    stroke([(sx+60, sy_-1), (sx+300, sy_-1)], 2, dark(WOOD, 0.72))
-    finish('CU-48_skewer.png', (sx, sy_), rot=58)
+    stroke([(sx+60, sy_-1), (sx+210, sy_-1)], 2, dark(WOOD, 0.72))
+    finish('CU-48_skewer.png', (sx, sy_), rot=34)
 if __name__ == '__main__': main()

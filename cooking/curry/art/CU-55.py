@@ -303,6 +303,6 @@ def contents(view, kind, cx, cy, seed=2026, spatter=True):
 # ---- この素材の本体 ----
 """CU-55 鍋の中身：とろみ後（もったりしたカレー。混ぜた跡の渦つき）。俯瞰。anchor=口の円の中心。"""
 def main():
-    new_canvas(640, 640); contents('thick', 'thick', 320, 320) if False else contents('top', 'thick', 320, 320)
+    new_canvas(640, 640); contents('top', 'thick', 320, 320)
     finish('CU-55_top.png', (320, 320))
 if __name__ == '__main__': main()

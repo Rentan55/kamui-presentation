@@ -305,7 +305,7 @@ def contents(view, kind, cx, cy, seed=2026, spatter=True):
 合成側で anchor を軸にさらに回して使ってよい。"""
 def spoon(view):
     new_canvas(1300, 1300); cx = cy = 650
-    L = 470
+    L = 470 if view == 'top' else 380
     th, hw, hh = (15, 66, 48) if view == "top" else (13, 60, 32)
     hp = smooth([(40, -th), (L*0.4, -th+1), (L, -th+2), (L+14, 0), (L, th-2), (L*0.4, th-1), (40, th)])
     hp = [(cx+x, cy+y) for x, y in hp]

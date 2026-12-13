@@ -302,15 +302,6 @@ def contents(view, kind, cx, cy, seed=2026, spatter=True):
 
 # ---- この素材の本体 ----
 """CU-51 火が消えたバーナー用の細い煙（wisp、anchor=下端中央）と、再点火の火花（spark、anchor=中心）。"""
-def wisp(x0, h, amp, ph):
-    n = 30; Lp, Rp = [], []
-    for i in range(n+1):
-        t = i/n; y = -t*h
-        xc = x0 + amp*math.sin(t*2*math.pi*1.1 + ph)
-        wd = 9*(1-0.45*t)
-        Lp.append((xc-wd, y)); Rp.append((xc+wd, y))
-    band = Lp + Rp[::-1]
-    solid(mask_of(band), WHITE); stroke(Lp, DW); stroke(Rp, DW); stroke([Lp[-1], Rp[-1]], DW); stroke([Lp[0], Rp[0]], DW)
 def star(cx, cy, r):
     pts = []
     for i in range(8):
@@ -320,10 +311,6 @@ def star(cx, cy, r):
     shape(pts, YEL, dark(YEL), hl=False, off=(2, 2), line_w=DW)
 def main():
     new_canvas(240, 260)
-    for (x0, h, amp, ph) in ((70, 150, 14, 0.2), (150, 120, 12, 1.4)):
-        wisp(x0, h, amp, ph) if False else None
-    # 位置は下端 y=250 に揃える
-    import types
     def w2(x0, h, amp, ph):
         n = 30; Lp, Rp = [], []
         for i in range(n+1):
