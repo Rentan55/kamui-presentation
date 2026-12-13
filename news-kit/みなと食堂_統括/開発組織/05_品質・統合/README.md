@@ -40,10 +40,10 @@ python3 -m unittest -v test_build.py
 
 ```json
 {
-  "format_version": "0.1",
+  "format_version": "0.2",
   "scenes": [
-    { "id": "s01-title", "duration": 2.0, "telop": "タイトル" },
-    { "id": "s02-body",  "duration": 3.0, "audio": "assets/audio/voice01.wav", "figure": "assets/figure/chart01.png" }
+    { "id": "s01-title", "duration": 2.0, "telop": "タイトル", "subtitle": "" },
+    { "id": "s02-body",  "duration": 3.0, "subtitle": "本文の字幕", "audio": "assets/audio/voice01.wav", "figure": "assets/figure/chart01.png" }
   ]
 }
 ```
@@ -55,7 +55,7 @@ python3 -m unittest -v test_build.py
 
 ## 現時点の制限
 
-- テロップ・字幕は**焼き込みしていない**（`telop` は検証のみ。メンバー2の出力待ち）。
+- 字幕（`subtitle`）・テロップ（`telop`）は**焼き込みしていない**（検証と SRT 出力のみ。フォント選定待ち）。字幕は SRT（`<出力>.srt`）として自動で書き出す。
 - シーン間はカットのみ（フェードなし）。
 - 映像・音声・図の実物（メンバー1〜4）とは、まだ通していない。
 

@@ -13,7 +13,8 @@
   - 映像: 台本の video（メンバー1の書き出し物）を使う。無い場合は単色カードを尺分生成
   - 音声: 台本の audio（メンバー4）を使う。無い場合は無音
   - 図: 台本の figure（メンバー3）を中央に重ねる
-  - テロップ・字幕: 未実装（台本の telop / narration は検証のみ。焼き込みはメンバー2の出力待ち）
+  - 字幕 SRT: 台本の subtitle から <出力>.srt を自動生成（シーンの開始・終了時刻つき）
+  - 字幕・テロップの焼き込み: 未実装（フォント選定待ち。subtitle は画面下部、telop は見出しの別レイヤー）
 """
 import argparse
 import json
@@ -24,10 +25,10 @@ import subprocess
 import sys
 import tempfile
 
-FORMAT_VERSION = "0.1"
+FORMAT_VERSION = "0.2"
 DEFAULTS = {"width": 1280, "height": 720, "fps": 30}
 SCENE_ID_RE = re.compile(r"^[a-z0-9_-]+$")
-TEXT_FIELDS = ("narration", "telop")
+TEXT_FIELDS = ("narration", "telop", "subtitle")
 PATH_FIELDS = ("video", "figure", "audio")
 MAX_DURATION = 600.0
 
@@ -169,6 +170,29 @@ def _render_scene(scene, cfg, out_path):
     _run(cmd)
 
 
+def _srt_time(seconds):
+    ms = int(round(seconds * 1000))
+    h, ms = divmod(ms, 3600_000)
+    m, ms = divmod(ms, 60_000)
+    sec, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{sec:02d},{ms:03d}"
+
+
+def write_srt(script, srt_path):
+    """各シーンの subtitle を時刻つき SRT に書き出す。subtitle が空のシーンは飛ばす。"""
+    lines, index, start = [], 0, 0.0
+    for scene in script["scenes"]:
+        end = start + scene["duration"]
+        text = scene["subtitle"].strip()
+        if text:
+            index += 1
+            lines += [str(index), f"{_srt_time(start)} --> {_srt_time(end)}", text, ""]
+        start = end
+    with open(srt_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return srt_path
+
+
 def build(script, out_path):
     """正規化済み台本から MP4 を作る。"""
     _require_ffmpeg()
@@ -190,6 +214,7 @@ def build(script, out_path):
 
         _run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
               "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", out_path])
+    write_srt(script, os.path.splitext(out_path)[0] + ".srt")
     return out_path
 
 

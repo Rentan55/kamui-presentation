@@ -41,7 +41,7 @@ class ValidateTest(unittest.TestCase):
 
     def _script(self, **overrides):
         data = {
-            "format_version": "0.1",
+            "format_version": "0.2",
             "scenes": [{"id": "s01", "duration": 1.5}],
         }
         data.update(overrides)
@@ -57,6 +57,18 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual((norm["width"], norm["height"], norm["fps"]), (1280, 720, 30))
         self.assertEqual(norm["scenes"][0]["telop"], "")
         self.assertIsNone(norm["scenes"][0]["audio"])
+
+    def test_srt_timing_and_skip_empty(self):
+        scenes = [{"id": "a", "duration": 2.0, "subtitle": "一行目"},
+                  {"id": "b", "duration": 1.5, "subtitle": ""},
+                  {"id": "c", "duration": 2.25, "subtitle": "三行目"}]
+        script = build.validate(self._script(scenes=scenes), self.tmp)
+        path = os.path.join(self.tmp, "x.srt")
+        build.write_srt(script, path)
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(text, "1\n00:00:00,000 --> 00:00:02,000\n一行目\n\n"
+                               "2\n00:00:03,500 --> 00:00:05,750\n三行目\n")
 
     def test_rejects_wrong_version(self):
         with self.assertRaises(build.ScriptError):
@@ -104,7 +116,7 @@ class BuildTest(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _build(self, scenes, **overrides):
-        data = {"format_version": "0.1", "scenes": scenes}
+        data = {"format_version": "0.2", "scenes": scenes}
         data.update(overrides)
         path = os.path.join(self.tmp, "script.json")
         with open(path, "w", encoding="utf-8") as f:
@@ -120,6 +132,7 @@ class BuildTest(unittest.TestCase):
         build.build(script, out)
         expected = sum(s["duration"] for s in script["scenes"])
         self.assertAlmostEqual(build.probe_duration(out), expected, delta=0.2)
+        self.assertTrue(os.path.isfile(os.path.splitext(out)[0] + ".srt"))
 
     def test_mixed_inputs_video_audio_figure(self):
         out = self._build([

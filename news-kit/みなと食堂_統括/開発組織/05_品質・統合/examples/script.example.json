@@ -1,5 +1,5 @@
 {
-  "format_version": "0.1",
+  "format_version": "0.2",
   "title": "統合テスト用の台本（素材なし）",
   "width": 1280,
   "height": 720,
@@ -12,7 +12,8 @@
       "telop": "タイトル",
       "video": null,
       "figure": null,
-      "audio": null
+      "audio": null,
+      "subtitle": "（字幕なし）"
     },
     {
       "id": "s02-body",
@@ -21,7 +22,8 @@
       "telop": "本文のテロップ",
       "video": null,
       "figure": null,
-      "audio": null
+      "audio": null,
+      "subtitle": "本文の字幕（画面下部）"
     },
     {
       "id": "s03-end",
@@ -30,7 +32,8 @@
       "telop": "締め",
       "video": null,
       "figure": null,
-      "audio": null
+      "audio": null,
+      "subtitle": "締めの字幕"
     }
   ]
 }
