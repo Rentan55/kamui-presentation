@@ -17,11 +17,11 @@ def pot(f, cx, cy, rx=95, ry=34, h=55):
 
 
 def hand(f, x, y):
-    """C-HAND（鍋の持ち手を握る手）"""
+    """C-HAND（持ち手を握る手、ミトン付き）"""
     d, L, w = f.draw, f.LINE, f.LINE_W
     d.rounded_rectangle((x, y, x + 55, y + 38), radius=14, outline=L, width=w)
     d.ellipse((x + 38, y - 16, x + 66, y + 4), outline=L, width=w)
-    f.label(x + 26, y + 20, "手", 13)
+    f.label(x + 26, y + 52, "ミトン", 13)
 
 
 def bowl(f, cx, cy, rx=210, ry=60):
@@ -55,7 +55,7 @@ f = Frame("cut_18", "2:25", "2:33")
 d, L, w = f.draw, f.LINE, f.LINE_W
 pot(f, 330, 140)
 hand(f, 175, 140)
-f.label(330, 100, "熱い鍋は手で持ち手を握って押さえる", 13)
+f.label(330, 100, "熱い鍋はミトンの手で持ち手を押さえる", 13)
 bowl(f, 540, 250)
 food(f, 540, 242)
 d.line((430, 175, 480, 215), fill=L, width=2)

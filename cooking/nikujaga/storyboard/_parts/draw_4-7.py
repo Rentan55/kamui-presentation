@@ -35,14 +35,14 @@ f.band("じゃがいもは先に炒める", kind="kotsu")
 f.subtitle("コツは、先に炒める、")
 f.save(SB)
 
-# cut_22: C-ENDCARD ＋ NJ-61 料理名2行
+# cut_22: C-ENDCARD ＋ NJ-61 料理名2行（1920x1080 で y560-740 = ラフ y280-370）
 f = Frame("cut_22", "2:52", "3:00")
 d = f.draw
-d.rectangle((400, 90, 560, 160), outline=L, width=w)
+d.rectangle((410, 90, 550, 160), outline=L, width=w)
 f.label(480, 125, "C-LOGO 枠", size=18)
-f.center_text("シリーズ：\n3分でわかる 基本の料理", y=205, size=24)
-d.rectangle((330, 255, 630, 365), outline=L, width=2)           # 料理名の空き枠
-f.center_text("基本のオムライス\n基本のカレー", y=310, size=28)
-f.label(790, 310, "NJ-61 料理名", size=14)
+f.center_text("シリーズ：\n3分でわかる 基本の料理", y=212, size=24)
+d.rectangle((330, 280, 630, 370), outline=L, width=2)           # 料理名の枠（y280-370）
+f.center_text("基本のオムライス\n基本のカレー", y=325, size=28)
+f.label(790, 325, "NJ-61 料理名", size=14)
 f.subtitle("ほかの料理もぜひ見てくださいね")
 f.save(SB)

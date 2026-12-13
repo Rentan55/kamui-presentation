@@ -83,6 +83,12 @@ f.label(560, 312, "つまみ OFF", 12)
 arrows(f, 580, 330, 3, 18); clock(f, 670, 335, 20)
 f.label(630, 362, "早送り", 12)
 f.num_box("10分後")
+# 数値枠の右隣に C-FIRE（止）＝火が消えた小アイコン（炎の輪郭＋×印）
+from frame import _font
+cx = 56 + 10 + d.textlength("10分後", font=_font(22)) + 10 + 22
+flame(f, cx, 60, 36)
+d.line((cx - 12, 48, cx + 12, 72), fill=f.LINE, width=3)
+d.line((cx + 12, 48, cx - 12, 72), fill=f.LINE, width=3)
 f.band("火を止めて10分おく", kind="kotsu")
 f.subtitle("火を止めて10分おきます")
 f.save(SB)
