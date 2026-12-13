@@ -1,0 +1,115 @@
+{
+  "id": "C-PLATE",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "皿 #FFFFFF。food_ellipse=料理を盛る内側の楕円。接地影込み。",
+  "variants": {
+    "flat_top": {
+      "file": "C-PLATE_flat_top.png",
+      "width": 684,
+      "height": 690,
+      "rgba": true,
+      "note": "平皿・俯瞰",
+      "anchor": [
+        336,
+        336
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 336,
+        "cy": 333,
+        "rx": 264,
+        "ry": 264
+      }
+    },
+    "flat_45": {
+      "file": "C-PLATE_flat_45.png",
+      "width": 673,
+      "height": 266,
+      "rgba": true,
+      "note": "平皿・斜め45度",
+      "anchor": [
+        336,
+        129
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 336,
+        "cy": 126,
+        "rx": 271,
+        "ry": 89
+      }
+    },
+    "deep_top": {
+      "file": "C-PLATE_deep_top.png",
+      "width": 604,
+      "height": 610,
+      "rgba": true,
+      "note": "深皿・俯瞰",
+      "anchor": [
+        296,
+        296
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 296,
+        "cy": 296,
+        "rx": 234,
+        "ry": 234
+      }
+    },
+    "deep_45": {
+      "file": "C-PLATE_deep_45.png",
+      "width": 593,
+      "height": 311,
+      "rgba": true,
+      "note": "深皿・斜め45度",
+      "anchor": [
+        296,
+        113
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 296,
+        "cy": 116,
+        "rx": 246,
+        "ry": 91
+      }
+    },
+    "curry_top": {
+      "file": "C-PLATE_curry_top.png",
+      "width": 1128,
+      "height": 610,
+      "rgba": true,
+      "note": "カレー皿・俯瞰（楕円）",
+      "anchor": [
+        558,
+        296
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 558,
+        "cy": 293,
+        "rx": 453,
+        "ry": 238
+      }
+    },
+    "curry_45": {
+      "file": "C-PLATE_curry_45.png",
+      "width": 1117,
+      "height": 438,
+      "rgba": true,
+      "note": "カレー皿・斜め45度（cut_01 の皿と同形・横幅1.15倍）",
+      "anchor": [
+        558,
+        211
+      ],
+      "anchor_name": "皿の中心",
+      "food_ellipse": {
+        "cx": 558,
+        "cy": 206,
+        "rx": 454,
+        "ry": 149
+      }
+    }
+  }
+}

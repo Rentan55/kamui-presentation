@@ -1,0 +1,92 @@
+{
+  "id": "C-POT",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "両手鍋 #9AA5B1。中身は描かない（カレー側が contents_ellipse に描く）。持ち手は左右。top と lid_top は anchor（中心）を重ねる。45 と lid_45 は anchor（リムの中心）を重ねる。",
+  "variants": {
+    "top": {
+      "file": "C-POT_top.png",
+      "width": 994,
+      "height": 588,
+      "rgba": true,
+      "anchor": [
+        491,
+        286
+      ],
+      "anchor_name": "鍋の中心（C-BG-STOVE-TOP の pot_center に合わせる）",
+      "contents_ellipse": {
+        "cx": 491,
+        "cy": 286,
+        "rx": 246,
+        "ry": 246
+      },
+      "handle_hold_points": [
+        [
+          91,
+          286
+        ],
+        [
+          891,
+          286
+        ]
+      ],
+      "note": "中身なし。持ち手は左右。"
+    },
+    "lid_top": {
+      "file": "C-POT_lid_top.png",
+      "width": 608,
+      "height": 612,
+      "rgba": true,
+      "anchor": [
+        298,
+        298
+      ],
+      "anchor_name": "ふたの中心（鍋 top の anchor に重ねる）",
+      "radius": 292
+    },
+    "45": {
+      "file": "C-POT_45.png",
+      "width": 903,
+      "height": 446,
+      "rgba": true,
+      "anchor": [
+        451,
+        106
+      ],
+      "anchor_name": "リム（口）の楕円の中心（C-BG-STOVE-45 の pot_base_center は鍋の底の中心＝anchor の下 200 px）",
+      "contents_ellipse": {
+        "cx": 451,
+        "cy": 110,
+        "rx": 238,
+        "ry": 86
+      },
+      "handle_hold_points": [
+        [
+          71,
+          134
+        ],
+        [
+          831,
+          134
+        ]
+      ],
+      "base_center": [
+        451,
+        306
+      ],
+      "note": "中身なし。持ち手は左右。"
+    },
+    "lid_45": {
+      "file": "C-POT_lid_45.png",
+      "width": 577,
+      "height": 251,
+      "rgba": true,
+      "anchor": [
+        288,
+        140
+      ],
+      "anchor_name": "ふたのふちの楕円の中心（鍋 45 の anchor に重ねる）",
+      "rx": 282,
+      "ry": 104
+    }
+  }
+}

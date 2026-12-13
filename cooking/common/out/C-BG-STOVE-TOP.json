@@ -1,0 +1,28 @@
+{
+  "id": "C-BG-STOVE-TOP",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "不透明 RGB。鍋(C-POT top)の中心を pot_center に合わせる。",
+  "variants": {
+    "bg": {
+      "file": "C-BG-STOVE-TOP_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "rgba": false,
+      "pot_center": [
+        960,
+        445
+      ],
+      "pot_body_radius": 280,
+      "burner_center": [
+        960,
+        445
+      ],
+      "safe_area": [
+        480,
+        160,
+        1440,
+        750
+      ]
+    }
+  }
+}

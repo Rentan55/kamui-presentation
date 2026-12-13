@@ -1,0 +1,29 @@
+{
+  "id": "C-BG-BOARD",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "不透明 RGB。主役の置き場所は x480-1440・y160-750。",
+  "variants": {
+    "bg": {
+      "file": "C-BG-BOARD_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "rgba": false,
+      "board_rect": [
+        360,
+        150,
+        1560,
+        750
+      ],
+      "place_center": [
+        960,
+        450
+      ],
+      "safe_area": [
+        480,
+        160,
+        1440,
+        750
+      ]
+    }
+  }
+}

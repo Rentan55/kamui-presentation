@@ -1,0 +1,62 @@
+{
+  "id": "C-HAND",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "肌 #F5CBA7。道具は描かず握る形だけ。基準点は PNG 内の座標。腕の先は白い袖口で終わる。",
+  "variants": {
+    "cat_hand": {
+      "file": "C-HAND_cat_hand.png",
+      "width": 713,
+      "height": 326,
+      "rgba": true,
+      "press_point": [
+        646.0,
+        186.7
+      ],
+      "note": "左手。指先を丸めて食材を押さえる（指先が右を向く）。press_point=指の先端の中央。腕は左下へ伸びる。"
+    },
+    "pot_grip": {
+      "file": "C-HAND_pot_grip.png",
+      "width": 287,
+      "height": 427,
+      "rgba": true,
+      "grip_point": [
+        133,
+        50
+      ],
+      "note": "鍋の持ち手（左右に伸びる棒）を上から握る右手。grip_point=握りの中心（持ち手の棒をここに通す）。腕は下へ。"
+    },
+    "chopsticks_grip": {
+      "file": "C-HAND_chopsticks_grip.png",
+      "width": 769,
+      "height": 431,
+      "rgba": true,
+      "grip_point": [
+        635,
+        46
+      ],
+      "note": "菜箸を持つ手（箸は描かない）。grip_point=指先がつまむ点。箸は左下→右上へ斜めに通る。腕は左下へ。"
+    },
+    "ladle_grip": {
+      "file": "C-HAND_ladle_grip.png",
+      "width": 407,
+      "height": 428,
+      "rgba": true,
+      "grip_point": [
+        248.3,
+        98.5
+      ],
+      "note": "木べら・お玉の柄を握る手（道具は描かない）。柄は右上〜左下の斜めに通る。腕は左下へ。"
+    },
+    "knob_turn": {
+      "file": "C-HAND_knob_turn.png",
+      "width": 813,
+      "height": 332,
+      "rgba": true,
+      "grip_point": [
+        133,
+        92
+      ],
+      "note": "つまみを回す手。grip_point=つまみの中心。人差し指と親指の間（約124px）につまみ（直径約92px）が入る。右から手を伸ばす向き。"
+    }
+  }
+}

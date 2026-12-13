@@ -1,0 +1,55 @@
+{
+  "id": "C-BG-STOVE-45",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "背景は不透明 RGB。つまみ ON/OFF は同じ大きさの RGBA パーツ。",
+  "variants": {
+    "bg": {
+      "file": "C-BG-STOVE-45_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "rgba": false,
+      "pot_base_center": [
+        960,
+        485
+      ],
+      "burner_ellipse": {
+        "cx": 960,
+        "cy": 485,
+        "rx": 300,
+        "ry": 111
+      },
+      "knob_center": [
+        1400,
+        688
+      ],
+      "safe_area": [
+        480,
+        160,
+        1440,
+        750
+      ]
+    },
+    "knob_off": {
+      "file": "C-BG-STOVE-45_knob_off.png",
+      "width": 105,
+      "height": 119,
+      "rgba": true,
+      "anchor": [
+        52,
+        66
+      ],
+      "anchor_name": "つまみの中心→背景の knob_center に合わせる"
+    },
+    "knob_on": {
+      "file": "C-BG-STOVE-45_knob_on.png",
+      "width": 105,
+      "height": 119,
+      "rgba": true,
+      "anchor": [
+        52,
+        66
+      ],
+      "anchor_name": "つまみの中心→背景の knob_center に合わせる"
+    }
+  }
+}

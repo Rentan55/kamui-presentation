@@ -1,0 +1,65 @@
+{
+  "id": "C-KNIFE",
+  "status": "カレー用 本番（3本の基準）",
+  "note": "包丁（刃=#9AA5B1・柄=#D9534F）。基準点は PNG 内の座標。",
+  "variants": {
+    "top": {
+      "file": "C-KNIFE_top.png",
+      "width": 736,
+      "height": 132,
+      "rgba": true,
+      "blade_tip": [
+        9,
+        48
+      ],
+      "handle_end": [
+        720,
+        59
+      ],
+      "grip_center": [
+        575,
+        59
+      ],
+      "edge_line": [
+        [
+          45,
+          62
+        ],
+        [
+          445,
+          112
+        ]
+      ],
+      "note": "刃を左・刃先を下側（手前）に向けた向き。左右反転して使ってよい。"
+    },
+    "45": {
+      "file": "C-KNIFE_45.png",
+      "width": 734,
+      "height": 113,
+      "rgba": true,
+      "blade_tip": [
+        9,
+        49.0
+      ],
+      "handle_end": [
+        720,
+        56.9
+      ],
+      "grip_center": [
+        575,
+        56.9
+      ],
+      "edge_line": [
+        [
+          45,
+          59.0
+        ],
+        [
+          445,
+          95.0
+        ]
+      ],
+      "note": "斜め45度（縦を0.72倍・背に厚みを付けた）。刃を左に向けた向き。"
+    }
+  }
+}
