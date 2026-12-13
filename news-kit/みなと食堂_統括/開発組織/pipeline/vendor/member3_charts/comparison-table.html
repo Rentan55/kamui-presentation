@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比較表テンプレート（1920×1080・データ駆動）</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1d2330; --muted:#6b7280; --line:#e5e7eb;
+    --head:#1f3a5f; --head-ink:#ffffff; --accent:#d9822b; --good:#2e7d4f; --mid:#b7791f; --bad:#b42318;
+    --zebra:#f6f7f9;
+    --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --line:#2a3140;
+      --head:#2b4d7a; --zebra:#1a1f2a; --accent:#f0a35e;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --line:#2a3140;
+    --head:#2b4d7a; --zebra:#1a1f2a; --accent:#f0a35e;
+  }
+  html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font-family:var(--font);}
+  .frame{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  .slide{width:1920px;height:1080px;flex:none;box-sizing:border-box;background:var(--bg);color:var(--ink);
+    padding:80px 120px;display:flex;flex-direction:column;transform-origin:center center;}
+  h1{font-size:56px;margin:0 0 8px;font-weight:700;letter-spacing:.02em;}
+  .lead{font-size:26px;color:var(--muted);margin:0 0 40px;}
+  table{width:100%;border-collapse:collapse;font-size:28px;}
+  thead th{background:var(--head);color:var(--head-ink);font-weight:700;padding:22px 24px;text-align:left;}
+  th.num,td.num{text-align:center;}
+  tbody td{padding:20px 24px;border-bottom:2px solid var(--line);vertical-align:middle;}
+  tbody tr:nth-child(even) td{background:var(--zebra);}
+  td.item{font-weight:700;width:360px;}
+  .mark{display:inline-block;font-size:44px;font-weight:700;line-height:1;}
+  .good{color:var(--good);} .mid{color:var(--mid);} .bad{color:var(--bad);}
+  .hl{position:relative;}
+  .hl-box{position:absolute;inset:0;border:4px solid var(--accent);pointer-events:none;opacity:0;}
+  .legend{font-size:22px;color:var(--muted);margin-top:24px;}
+  .note{margin-top:auto;font-size:22px;color:var(--muted);line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="frame">
+  <section class="slide" id="slide">
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+    <p class="legend" id="legend"></p>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+<!-- 中身はこのデータファイルだけで決まる（データ形式は data/comparison.js の中を参照） -->
+<script src="data/comparison.js"></script>
+<script>
+  var D = window.SLIDE_DATA;
+  var CLASS = { '◎': 'good', '○': 'good', '△': 'mid', '×': 'bad' };
+  var DURATION = 3500;
+  function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function prog(t, s, d){ return clamp01((t - s) / d); }
+  function ease(x){ return 1 - Math.pow(1 - x, 3); }
+
+  // ---- 組み立て ----
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('lead').textContent = D.lead;
+  document.getElementById('legend').textContent = D.legend;
+  document.getElementById('note').textContent = D.note;
+  var headRow = document.getElementById('head');
+  var th0 = document.createElement('th'); th0.textContent = '評価項目'; headRow.appendChild(th0);
+  var hlBox = null;
+  D.columns.forEach(function(c, i){
+    var th = document.createElement('th'); th.className = 'num';
+    if (i === D.highlightColumn) { th.classList.add('hl'); hlBox = document.createElement('span'); hlBox.className = 'hl-box'; th.appendChild(hlBox); }
+    th.appendChild(document.createTextNode(c));
+    headRow.appendChild(th);
+  });
+  var rows = [];
+  var body = document.getElementById('body');
+  D.rows.forEach(function(r){
+    var tr = document.createElement('tr');
+    var td0 = document.createElement('td'); td0.className = 'item'; td0.textContent = r.item; tr.appendChild(td0);
+    r.marks.forEach(function(m, i){
+      var td = document.createElement('td'); td.className = 'num';
+      var span = document.createElement('span'); span.className = 'mark ' + (CLASS[m] || ''); span.textContent = m;
+      td.appendChild(span);
+      if (i === D.highlightColumn) td.classList.add('hl');
+      tr.appendChild(td);
+    });
+    body.appendChild(tr); rows.push(tr);
+  });
+
+  // ---- 動き：行が順に出る → 推奨列の枠 ----
+  function render(t){
+    rows.forEach(function(r, i){
+      var p = ease(prog(t, 300 + i * 450, 500));
+      r.style.opacity = p;
+      r.style.transform = 'translateY(' + ((1 - p) * 24) + 'px)';
+    });
+    if (hlBox) hlBox.style.opacity = ease(prog(t, 300 + rows.length * 450, 600));
+  }
+  // 行の数に応じて全体の長さを決める
+  DURATION = 300 + rows.length * 450 + 1200;
+
+  (function boot(){
+    var slide = document.getElementById('slide');
+    function fit(){ var k = Math.min(innerWidth / 1920, innerHeight / 1080); slide.style.transform = 'scale(' + k + ')'; }
+    addEventListener('resize', fit); fit();
+    var q = new URLSearchParams(location.search);
+    if (q.has('t')) { render(+q.get('t')); return; }
+    var t0 = null;
+    function frame(now){ if (t0 === null) t0 = now; var t = Math.min(now - t0, DURATION); render(t); if (t < DURATION) requestAnimationFrame(frame); }
+    render(0); requestAnimationFrame(frame);
+  })();
+  window.render = render;
+  window.DURATION = DURATION;
+</script>
+</body>
+</html>

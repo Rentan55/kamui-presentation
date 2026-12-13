@@ -1,0 +1,39 @@
+{
+  "format_version": "0.3",
+  "title": "統合テスト用の台本（素材なし）",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01-title",
+      "duration": 2.0,
+      "narration": "",
+      "telop": "タイトル",
+      "video": null,
+      "figure": null,
+      "audio": null,
+      "subtitle": "（字幕なし）"
+    },
+    {
+      "id": "s02-body",
+      "duration": 3.0,
+      "narration": "本文の読み上げ（メンバー4の音声が入る想定）",
+      "telop": "本文のテロップ",
+      "video": null,
+      "figure": null,
+      "audio": null,
+      "subtitle": "本文の字幕（画面下部）"
+    },
+    {
+      "id": "s03-end",
+      "duration": 2.5,
+      "narration": "",
+      "telop": "締め",
+      "video": null,
+      "figure": null,
+      "audio": null,
+      "subtitle": "締めの字幕"
+    }
+  ]
+}

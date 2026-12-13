@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字カードテンプレート（1920×1080・データ駆動）</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1d2330; --muted:#6b7280;
+    --card:#f6f7f9; --card-line:#e5e7eb; --accent:#1f3a5f; --up:#2e7d4f; --down:#b42318;
+    --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --card:#1c2330; --card-line:#2a3140;
+      --accent:#7fb0e6; --up:#5cc184; --down:#ff8a80;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --card:#1c2330; --card-line:#2a3140;
+    --accent:#7fb0e6; --up:#5cc184; --down:#ff8a80;
+  }
+  html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font-family:var(--font);}
+  .frame{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  .slide{width:1920px;height:1080px;flex:none;box-sizing:border-box;background:var(--bg);color:var(--ink);
+    padding:80px 120px;display:flex;flex-direction:column;transform-origin:center center;}
+  h1{font-size:56px;margin:0 0 8px;font-weight:700;}
+  .lead{font-size:26px;color:var(--muted);margin:0 0 56px;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;flex:1;align-content:center;}
+  .card{background:var(--card);border:2px solid var(--card-line);border-radius:24px;padding:48px 44px;display:flex;flex-direction:column;gap:18px;}
+  .label{font-size:28px;font-weight:700;color:var(--muted);}
+  .value{font-size:120px;font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .value small{font-size:36px;font-weight:700;margin-left:10px;color:var(--ink);}
+  .delta{font-size:30px;font-weight:700;opacity:0;}
+  .delta.up{color:var(--up);} .delta.down{color:var(--down);}
+  .sub{font-size:22px;color:var(--muted);line-height:1.6;margin-top:auto;}
+  .foot{font-size:22px;color:var(--muted);margin-top:40px;}
+</style>
+</head>
+<body>
+<div class="frame">
+  <section class="slide" id="slide">
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="grid" id="grid"></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</div>
+<!-- 中身はこのデータファイルだけで決まる（データ形式は data/numbers.js の中を参照） -->
+<script src="data/numbers.js"></script>
+<script>
+  var D = window.SLIDE_DATA;
+  var DURATION = 3000;
+  function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function prog(t, s, d){ return clamp01((t - s) / d); }
+  function ease(x){ return 1 - Math.pow(1 - x, 3); }
+  function fmt(v, dec, comma){
+    var s = v.toFixed(dec);
+    if (comma) { var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = p.join('.'); }
+    return s;
+  }
+
+  // ---- 組み立て ----
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('lead').textContent = D.lead;
+  document.getElementById('foot').textContent = D.footnote;
+  var grid = document.getElementById('grid');
+  var cards = [], nums = [], deltas = [];
+  D.cards.forEach(function(c){
+    var art = document.createElement('article'); art.className = 'card';
+    art.innerHTML = '<div class="label"></div><div class="value"><span class="num">0</span><small></small></div>'
+      + '<div class="delta"></div><div class="sub"></div>';
+    art.querySelector('.label').textContent = c.label;
+    var num = art.querySelector('.num');
+    num.setAttribute('data-to', c.value); num.setAttribute('data-dec', c.dec); num.setAttribute('data-comma', c.comma ? '1' : '0');
+    art.querySelector('small').textContent = c.unit;
+    var dl = art.querySelector('.delta'); dl.textContent = c.delta; dl.classList.add(c.dir);
+    art.querySelector('.sub').textContent = c.sub;
+    grid.appendChild(art);
+    cards.push(art); nums.push(num); deltas.push(dl);
+  });
+
+  // ---- 動き：カードが出る → カウントアップ → 前月比 ----
+  function render(t){
+    cards.forEach(function(c, i){
+      var p = ease(prog(t, 200 + i * 220, 500));
+      c.style.opacity = p; c.style.transform = 'translateY(' + ((1 - p) * 30) + 'px)';
+    });
+    nums.forEach(function(el, i){
+      var to = parseFloat(el.getAttribute('data-to'));
+      var dec = parseInt(el.getAttribute('data-dec'), 10);
+      var comma = el.getAttribute('data-comma') === '1';
+      el.textContent = fmt(to * ease(prog(t, 400 + i * 220, 1400)), dec, comma);
+    });
+    deltas.forEach(function(el, i){ el.style.opacity = ease(prog(t, 1600 + i * 220, 400)); });
+  }
+  DURATION = 1600 + (cards.length - 1) * 220 + 400;
+
+  (function boot(){
+    var slide = document.getElementById('slide');
+    function fit(){ var k = Math.min(innerWidth / 1920, innerHeight / 1080); slide.style.transform = 'scale(' + k + ')'; }
+    addEventListener('resize', fit); fit();
+    var q = new URLSearchParams(location.search);
+    if (q.has('t')) { render(+q.get('t')); return; }
+    var t0 = null;
+    function frame(now){ if (t0 === null) t0 = now; var t = Math.min(now - t0, DURATION); render(t); if (t < DURATION) requestAnimationFrame(frame); }
+    render(0); requestAnimationFrame(frame);
+  })();
+  window.render = render;
+  window.DURATION = DURATION;
+</script>
+</body>
+</html>
