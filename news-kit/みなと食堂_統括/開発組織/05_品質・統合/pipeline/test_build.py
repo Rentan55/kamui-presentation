@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""統合パイプラインのテスト（標準 unittest）。
+
+実行: python3 -m unittest -v test_build.py   （pipeline/ フォルダで実行）
+ffmpeg / ffprobe が必要。
+"""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import build
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EXAMPLE = os.path.join(HERE, "..", "examples", "script.example.json")
+
+
+def _make_asset(path, kind):
+    """テスト用の素材を ffmpeg で生成する（外部素材は使わない）。"""
+    if kind == "audio":
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+               "-f", "lavfi", "-i", "sine=frequency=440:duration=1", path]
+    elif kind == "image":
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+               "-f", "lavfi", "-i", "color=c=red:s=200x120", "-frames:v", "1", path]
+    else:  # video
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+               "-f", "lavfi", "-i", "testsrc=size=320x240:rate=30:duration=1",
+               "-c:v", "libx264", "-pix_fmt", "yuv420p", path]
+    subprocess.run(cmd, check=True)
+
+
+class ValidateTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _script(self, **overrides):
+        data = {
+            "format_version": "0.1",
+            "scenes": [{"id": "s01", "duration": 1.5}],
+        }
+        data.update(overrides)
+        return data
+
+    def test_example_is_valid(self):
+        script = build.load_script(EXAMPLE)
+        self.assertEqual(len(script["scenes"]), 3)
+        self.assertEqual(script["width"], 1280)
+
+    def test_defaults_are_filled(self):
+        norm = build.validate(self._script(), self.tmp)
+        self.assertEqual((norm["width"], norm["height"], norm["fps"]), (1280, 720, 30))
+        self.assertEqual(norm["scenes"][0]["telop"], "")
+        self.assertIsNone(norm["scenes"][0]["audio"])
+
+    def test_rejects_wrong_version(self):
+        with self.assertRaises(build.ScriptError):
+            build.validate(self._script(format_version="9.9"), self.tmp)
+
+    def test_rejects_duplicate_and_bad_ids(self):
+        data = self._script(scenes=[{"id": "a", "duration": 1}, {"id": "a", "duration": 1},
+                                    {"id": "Bad ID", "duration": 1}])
+        with self.assertRaises(build.ScriptError) as ctx:
+            build.validate(data, self.tmp)
+        msg = str(ctx.exception)
+        self.assertIn("重複", msg)
+        self.assertIn("英小文字", msg)
+
+    def test_rejects_non_positive_duration(self):
+        with self.assertRaises(build.ScriptError):
+            build.validate(self._script(scenes=[{"id": "s1", "duration": 0}]), self.tmp)
+
+    def test_rejects_absolute_and_parent_paths(self):
+        for bad in ("/etc/passwd", "../secret.png"):
+            data = self._script(scenes=[{"id": "s1", "duration": 1, "figure": bad}])
+            with self.assertRaises(build.ScriptError, msg=bad):
+                build.validate(data, self.tmp)
+
+    def test_missing_asset_file_is_reported(self):
+        data = self._script(scenes=[{"id": "s1", "duration": 1, "audio": "nope.wav"}])
+        with self.assertRaises(build.ScriptError) as ctx:
+            build.validate(data, self.tmp)
+        self.assertIn("見つかりません", str(ctx.exception))
+
+    def test_empty_scenes_rejected(self):
+        with self.assertRaises(build.ScriptError):
+            build.validate(self._script(scenes=[]), self.tmp)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg が必要")
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        _make_asset(os.path.join(self.tmp, "voice.wav"), "audio")
+        _make_asset(os.path.join(self.tmp, "fig.png"), "image")
+        _make_asset(os.path.join(self.tmp, "clip.mp4"), "video")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _build(self, scenes, **overrides):
+        data = {"format_version": "0.1", "scenes": scenes}
+        data.update(overrides)
+        path = os.path.join(self.tmp, "script.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        script = build.load_script(path)
+        out = os.path.join(self.tmp, "out", "result.mp4")
+        build.build(script, out)
+        return out
+
+    def test_example_script_builds_with_expected_length(self):
+        script = build.load_script(EXAMPLE)
+        out = os.path.join(self.tmp, "example.mp4")
+        build.build(script, out)
+        expected = sum(s["duration"] for s in script["scenes"])
+        self.assertAlmostEqual(build.probe_duration(out), expected, delta=0.2)
+
+    def test_mixed_inputs_video_audio_figure(self):
+        out = self._build([
+            {"id": "s1", "duration": 2.0, "video": "clip.mp4", "audio": "voice.wav", "figure": "fig.png"},
+            {"id": "s2", "duration": 1.0, "audio": "voice.wav"},
+            {"id": "s3", "duration": 1.5, "video": "clip.mp4"},
+        ])
+        self.assertAlmostEqual(build.probe_duration(out), 4.5, delta=0.25)
+
+    def test_audio_shorter_than_scene_is_padded(self):
+        # voice.wav は 1 秒。シーンは 3 秒あるので無音で埋まり、全体は 3 秒になること
+        out = self._build([{"id": "s1", "duration": 3.0, "audio": "voice.wav"}])
+        self.assertAlmostEqual(build.probe_duration(out), 3.0, delta=0.2)
+
+
+if __name__ == "__main__":
+    unittest.main()
