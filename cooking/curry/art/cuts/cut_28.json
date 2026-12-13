@@ -1,0 +1,22 @@
+{
+  "cut": "cut_28",
+  "start": 172,
+  "end": 180,
+  "keyframes": [
+    {
+      "file": "../../../common/out/C-ENDCARD_curry.png",
+      "from": 172,
+      "to": 180
+    }
+  ],
+  "transition": "crossfade",
+  "crossfade_sec": 0.5,
+  "zoom": [
+    1.0,
+    1.0
+  ],
+  "zoom_center": [
+    960,
+    540
+  ]
+}
