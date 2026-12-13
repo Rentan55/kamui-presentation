@@ -89,6 +89,15 @@ def main():
         # ---- 字幕
         if continue_sub:
             sheets = pack(c["narr"])
+            # 動き列の「字幕は…」の指定があれば、その分け方を優先する
+            m = re.search(r"字幕は[^。]*", c["motion"])
+            if m:
+                exp = [q.split("／") for q in re.findall(r"「(.+?)」", m.group(0))]
+                exp = [[x.replace("。", "") for x in q] for q in exp]
+                if "".join("".join(q) for q in exp) == "".join("".join(q) for q in sheets):
+                    sheets = exp
+                else:
+                    ERRORS.append(f"{c['cut']}: 動き列の字幕指定とナレーションの文字が違う")
             t = s
             for i, ln in enumerate(sheets):
                 n = sum(len(x) for x in ln)
