@@ -24,7 +24,7 @@ r.band(d,"kotsu","底から混ぜて焦げ防止",row=0)
 r.subtitle(d,'コツはアク取り、火を止めてルウ、底から混ぜる、の3つ。',lines=['コツはアク取り、', '火を止めてルウ、']); r.finish(img,d,27,"2:44","2:52",O+"cut_27.png")
 # cut_28
 img,d=r.new()
-r.frame_box(d,(400,60,560,160),"C-LOGO")
-for s,y,sz in (("シリーズ：",205,26),("3分でわかる 基本の料理",250,32),("基本の肉じゃが",370,28),("基本のオムライス",420,28)):
+r.frame_box(d,(400,35,560,125),"C-LOGO")
+for s,y,sz in (("シリーズ：",150,26),("3分でわかる 基本の料理",195,32),("基本の肉じゃが",305,28),("基本のオムライス",345,28)):
     d.text((480,y),s,font=r.font(sz),fill="white",stroke_width=3,stroke_fill=r.BROWN,anchor="mm")
 r.subtitle(d,'今日もおいしくできました。ほかの料理もぜひ見てくださいね。'); r.finish(img,d,28,"2:52","3:00",O+"cut_28.png")

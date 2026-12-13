@@ -105,15 +105,15 @@ def num_box(d, s, size=24, fire=None):
     _STATE.setdefault('overlay', []).append(lambda: _num_box(d, s, size, fire))
 
 def _num_box(d, s, size=24, fire=None):
-    """数値テロップ（左上）: 四角い枠。"""
+    """数値枠（左上）: 白の角丸枠＋#4A2C1A の枠（ラフ 2px＝本番 4px）＋#4A2C1A の文字（共通テンプレート v1.5）。"""
     f = font(size); x, y = int(W*.05)+10, int(H*.05)+10
-    tx = x + 10 + (FIRE_CELL if fire else 0)
+    tx = x + 12 + (FIRE_CELL if fire else 0)
     bb = d.textbbox((tx, y+6), s, font=f)
     bottom = bb[3] + 8
-    d.rectangle([x, y, bb[2]+10, bottom], outline=BROWN, width=3)
+    d.rounded_rectangle([x, y, bb[2]+12, bottom], radius=8, fill="white", outline=BROWN, width=2)
     if fire:
         _fire_icon(d, x + 8, (y + bottom) / 2, fire)
-    d.text((tx, y+6), s, font=f, fill="white", stroke_width=3, stroke_fill=BROWN)
+    d.text((tx, y+6), s, font=f, fill=BROWN)
 
 def band(d, kind, s, row=0, size=26):
     _STATE.setdefault('overlay', []).append(lambda: _band(d, kind, s, row, size))

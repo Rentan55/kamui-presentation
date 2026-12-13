@@ -57,11 +57,11 @@ img, d = r.new(); pot(d)
 d.ellipse([CX-110,CY-110,CX+110,CY+110], outline=G, width=1)
 for (x,y,s) in [(430,250,14),(500,300,18),(520,230,10),(450,320,12),(470,270,22)]:
     d.ellipse([x,y,x+s,y+s], outline=G, width=2)
-d.line([(200,100),(200,180)], fill=G, width=3); r.arrow(d,(200,180),(200,230))
-r.text(d,(215,110),"水を注ぐ",16)
+d.line([(200,120),(200,190)], fill=G, width=3); r.arrow(d,(200,190),(200,235))
+r.text(d,(215,130),"水を注ぐ",16)
 r.text(d,(600,430),"沸騰（泡）",16)
 r.text(d,(120,300),"真上から（俯瞰）",16)
-r.num_box(d,"中火",fire="中"); r.band(d,"normal","沸騰＝大きな泡がぼこぼこ")
+r.num_box(d,"水 箱の表示どおり",fire="中"); r.band(d,"normal","沸騰＝大きな泡がぼこぼこ")
 r.subtitle(d,'水を加えて沸騰させ、'); r.finish(img,d,12,"1:22","1:27",OUT%12)
 
 # cut_13
