@@ -34,19 +34,23 @@ VENDOR_TELOP = os.path.join(HERE, "vendor", "member2_telop")
 VENDOR_RENDER = os.path.join(HERE, "vendor", "member1_export", "scripts", "render.mjs")
 sys.path.insert(0, VENDOR_TELOP)
 import make_telop_srt as telop  # noqa: E402  (メンバー2のツール)
+import tts  # noqa: E402  (ナレーション音声。pyopenjtalk があるときだけ動く)
 
 FORMAT_VERSION = "0.3"
 # 字幕・テロップのフォント。既定は Noto Sans JP（SIL OFL 1.1）。環境変数で差し替え可能
 SUBTITLE_FONT = os.environ.get("MINATO_SUBTITLE_FONT", "Noto Sans JP")
 DEFAULTS = {"width": 1280, "height": 720, "fps": 30}
 SCENE_ID_RE = re.compile(r"^[a-z0-9_-]+$")
-TEXT_FIELDS = ("narration", "telop", "subtitle")
+TEXT_FIELDS = ("narration", "telop", "subtitle")  # narration は読み上げ原稿（音声が無いとき TTS に使う）
 PATH_FIELDS = ("html", "video", "figure", "audio")
 MAX_DURATION = 600.0
 
 
 class ScriptError(ValueError):
     """台本の内容が仕様に合わないとき。"""
+
+
+BGM_VOLUME_DEFAULT = 0.15
 
 
 def validate(data, base_dir):
@@ -59,6 +63,19 @@ def validate(data, base_dir):
         errors.append(f'format_version は "{FORMAT_VERSION}" にしてください')
 
     norm = {"format_version": FORMAT_VERSION, "title": str(data.get("title", ""))}
+    bgm_vol = data.get("bgm_volume", BGM_VOLUME_DEFAULT)
+    if not isinstance(bgm_vol, (int, float)) or isinstance(bgm_vol, bool) or not (0 <= bgm_vol <= 1):
+        errors.append("bgm_volume は 0 から 1 の数値にしてください")
+    norm["bgm_volume"] = float(bgm_vol) if isinstance(bgm_vol, (int, float)) else BGM_VOLUME_DEFAULT
+    norm["bgm"] = None
+    if data.get("bgm") is not None:
+        bgm = data["bgm"]
+        if not isinstance(bgm, str) or os.path.isabs(bgm) or ".." in bgm.replace("\\", "/").split("/"):
+            errors.append("bgm は台本フォルダからの相対パスにしてください")
+        elif not os.path.isfile(os.path.join(base_dir, bgm)):
+            errors.append(f"bgm のファイルが見つかりません: {bgm}")
+        else:
+            norm["bgm"] = os.path.join(base_dir, bgm)
     for key, default in DEFAULTS.items():
         value = data.get(key, default)
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
@@ -150,10 +167,23 @@ def _render_html(scene, cfg, out_mp4, workdir):
           "--fps", str(cfg["fps"]), "--duration", str(scene["duration"]), "--mp4", out_mp4])
 
 
+def _narration_audio(scene, workdir):
+    """台本の narration を読み上げて WAV にする（audio 指定があればそれを優先）。読み上げできなければ None。"""
+    if scene["audio"] or not scene["narration"].strip():
+        return scene["audio"]
+    wav = os.path.join(workdir, f"narr_{scene['id']}.wav")
+    try:
+        return tts.synthesize(scene["narration"], wav)
+    except tts.TTSUnavailable as e:
+        print(f"警告: {scene['id']}: {e}。このシーンは無音になります", file=sys.stderr)
+        return None
+
+
 def _render_scene(scene, cfg, out_path, workdir):
     """1 シーンを尺・解像度・fps を揃えた MP4 にする（字幕は後段でまとめて焼き込む）。"""
     w, h, fps = cfg["width"], cfg["height"], cfg["fps"]
     dur = scene["duration"]
+    scene = dict(scene, audio=_narration_audio(scene, workdir))
 
     # html があれば先にメンバー1の撮影で映像を作り、それを映像入力として使う
     video_src = scene["video"]
@@ -254,6 +284,19 @@ def _burn_telop_and_subtitles(script, concat_mp4, out_path, tmp):
     shutil.move(str(burned), out_path)
 
 
+def _mix_bgm(video_in, bgm, volume, total, out_path, workdir):
+    """BGM を全体の尺に合わせてループ・フェードアウトし、映像の音声に重ねる（音声はそのまま重ねる）。"""
+    _require_tools("ffmpeg")
+    fade_st = max(0.0, total - 1.5)
+    fc = (f"[1:a]atrim=0:{total},asetpts=PTS-STARTPTS,volume={volume},"
+          f"afade=t=out:st={fade_st}:d=1.5[bg];"
+          f"[0:a][bg]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+    _run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+          "-i", video_in, "-stream_loop", "-1", "-i", bgm,
+          "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+          "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", out_path], cwd=workdir)
+
+
 def build(script, out_path):
     """正規化済み台本から MP4 を作る（テロップ・字幕は最後に焼き込み、SRT も出す）。"""
     _require_tools("ffmpeg", "ffprobe")
@@ -276,7 +319,13 @@ def build(script, out_path):
         concat_mp4 = os.path.join(tmp, "concat.mp4")
         _run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
               "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", concat_mp4])
-        _burn_telop_and_subtitles(script, concat_mp4, out_path, tmp)
+        burned = os.path.join(tmp, "burned_stage.mp4")
+        _burn_telop_and_subtitles(script, concat_mp4, burned, tmp)
+        if script["bgm"]:
+            total = sum(s["duration"] for s in script["scenes"])
+            _mix_bgm(burned, script["bgm"], script["bgm_volume"], total, out_path, tmp)
+        else:
+            shutil.copyfile(burned, out_path)
 
     write_srt(script, os.path.splitext(out_path)[0] + ".srt")
     return out_path

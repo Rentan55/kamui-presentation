@@ -158,6 +158,53 @@ class BuildTest(unittest.TestCase):
         self.assertAlmostEqual(build.probe_duration(out), 3.0, delta=0.2)
 
 
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg が必要")
+class AudioStageTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        _make_asset(os.path.join(self.tmp, "voice.wav"), "audio")
+        _make_asset(os.path.join(self.tmp, "clip.mp4"), "video")
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+                        "-i", "sine=frequency=220:duration=2", os.path.join(self.tmp, "bgm.wav")],
+                       check=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _build(self, data):
+        path = os.path.join(self.tmp, "script.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        out = os.path.join(self.tmp, "out", "result.mp4")
+        build.build(build.load_script(path), out)
+        return out
+
+    def test_bgm_is_mixed_over_whole_timeline(self):
+        out = self._build({"format_version": "0.3", "bgm": "bgm.wav", "bgm_volume": 0.3,
+                           "scenes": [{"id": "s1", "duration": 3.0, "video": "clip.mp4"}]})
+        self.assertAlmostEqual(build.probe_duration(out), 3.0, delta=0.2)
+        proc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a",
+                               "-show_entries", "stream=codec_name", "-of", "csv=p=0", out],
+                              stdout=subprocess.PIPE, text=True, check=True)
+        self.assertEqual(proc.stdout.strip(), "aac")
+
+    def test_narration_without_tts_still_builds(self):
+        # pyopenjtalk が無い環境では読み上げを飛ばし、警告だけ出して無音で完成すること
+        try:
+            import pyopenjtalk  # noqa: F401
+            self.skipTest("pyopenjtalk が入っているため、無音フォールバックは対象外")
+        except ImportError:
+            pass
+        out = self._build({"format_version": "0.3",
+                           "scenes": [{"id": "s1", "duration": 2.0, "narration": "こんにちは"}]})
+        self.assertAlmostEqual(build.probe_duration(out), 2.0, delta=0.2)
+
+    def test_bgm_volume_out_of_range_rejected(self):
+        with self.assertRaises(build.ScriptError):
+            build.validate({"format_version": "0.3", "bgm_volume": 2,
+                            "scenes": [{"id": "s1", "duration": 1}]}, self.tmp)
+
+
 class IntegrationTest(unittest.TestCase):
     """統合で増えた部分：テロップ（メンバー2 ASS）・html 検証・html 撮影（メンバー1）。"""
 
