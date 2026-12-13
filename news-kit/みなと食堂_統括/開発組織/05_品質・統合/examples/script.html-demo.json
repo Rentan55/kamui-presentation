@@ -1,0 +1,27 @@
+{
+  "format_version": "0.3",
+  "title": "HTML 撮影デモ（Playwright が必要）",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "d01-title",
+      "duration": 2.0,
+      "telop": "はじめに",
+      "subtitle": "メンバー1の撮影で作る動く画面"
+    },
+    {
+      "id": "d02-html",
+      "duration": 3.0,
+      "html": "assets/sample-scene.html",
+      "subtitle": "CSS と JavaScript のアニメーション"
+    },
+    {
+      "id": "d03-end",
+      "duration": 2.0,
+      "telop": "まとめ",
+      "subtitle": "字幕とテロップは最後にまとめて焼き込み"
+    }
+  ]
+}

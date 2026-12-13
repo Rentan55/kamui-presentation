@@ -12,8 +12,11 @@
   pipeline/
     build.py             台本の検証（check）と MP4 書き出し（build）
     test_build.py        テスト
+    vendor/              メンバー1・2のツール（送られてきたまま。詳細は vendor/README.md）
   examples/
-    script.example.json  動作確認用の台本（素材なし・単色カードのみ）
+    script.example.json      動作確認用の台本（素材なし・単色カードのみ）
+    script.html-demo.json    HTML 撮影のデモ（Playwright が必要）
+    assets/sample-scene.html デモ用の HTML 画面
 ```
 
 ## 必要なもの
@@ -58,7 +61,7 @@ python3 -m unittest -v test_build.py
 
 ```json
 {
-  "format_version": "0.2",
+  "format_version": "0.3",
   "scenes": [
     { "id": "s01-title", "duration": 2.0, "telop": "タイトル", "subtitle": "" },
     { "id": "s02-body",  "duration": 3.0, "subtitle": "本文の字幕", "audio": "assets/audio/voice01.wav", "figure": "assets/figure/chart01.png" }
@@ -71,11 +74,25 @@ python3 -m unittest -v test_build.py
 - `video` / `figure` / `audio` は台本フォルダからの相対パス。省略か null なら使わない。
 - 項目の意味は DESIGN.md §2 を参照。
 
+### 統合で入ったもの（v0.3）
+
+- **html シーン**（メンバー1）：HTML の画面を 1920x1080 で撮って、そのシーンの映像にする。動く図・アニメーションはここで作る。
+  - 必要：node と Playwright（環境変数 `PLAYWRIGHT_MODULE` に Playwright の場所を指定）。Chromium はその環境のものを使う。
+  - html と video は同じシーンに同時に指定できない。
+- **テロップ・字幕**（メンバー2）：テロップ（上部・大見出し）と字幕（下部・縁取り）を ASS にして、最後にまとめて焼き込む。
+  - 台本の `subtitle` は下部の字幕、`telop` は上部の見出しになる。
+- SRT は、台本の `subtitle` から従来どおり出る。
+
+### 未統合
+
+- メンバー3（図）：ソース未受領。図は PNG のフェードイン（仮実装）のみ。
+- メンバー4（音声）：ソース未受領（調査結果の文章のみ）。音声は WAV を指定するか、無音。
+
 ## 現時点の制限
 
-- 字幕（`subtitle`）は焼き込みと SRT（`<出力>.srt`）の両方で出力する。テロップ（`telop`）は検証のみ（焼き込みは未実装）。
+- 字幕（`subtitle`）とテロップ（`telop`）は、メンバー2の ASS で焼き込む。SRT（`<出力>.srt`）も出す。
 - シーン間はカットのみ（フェードなし）。
-- 映像・音声・図の実物（メンバー1〜4）とは、まだ通していない。
+- メンバー3・4 とは、まだ通していない（上の「未統合」を参照）。
 
 ## 公開について
 

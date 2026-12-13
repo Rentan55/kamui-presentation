@@ -1,40 +1,47 @@
 #!/usr/bin/env python3
 """台本(JSON) → MP4 の統合パイプライン（開発組織 メンバー5：品質・統合）。
 
-- Python 標準ライブラリのみ使用。
-- 外部依存は ffmpeg / ffprobe（ローカル実行・無料）のみ。有料 API・キーは使わない。
+- Python 標準ライブラリのみ使用（各メンバーのツールも標準ライブラリのみ）。
+- 外部依存は ffmpeg / ffprobe（ローカル・無料）と node + Playwright（html シーンのみ）。
+  有料 API・キーは使わない。
 
 使い方:
   python3 build.py check examples/script.example.json
   python3 build.py build examples/script.example.json -o ../out/example.mp4
 
-現状の対応範囲（スタブ）:
-  - 台本の検証（check）
-  - 映像: 台本の video（メンバー1の書き出し物）を使う。無い場合は単色カードを尺分生成
-  - 音声: 台本の audio（メンバー4）を使う。無い場合は無音
-  - 図: 台本の figure（メンバー3）を中央に重ねる
-  - 字幕 SRT: 台本の subtitle から <出力>.srt を自動生成（シーンの開始・終了時刻つき）
-  - 図: figure をフェードインさせて中央に重ねる（最小の「動く図」）
-  - 字幕の焼き込み: subtitle を画面下部に焼き込む（既定 Noto Sans JP）
-  - テロップ（telop）の焼き込み: 未実装（検証のみ）
+統合の中身:
+  - html（メンバー1の書き出し基盤 vendor/member1_export/scripts/render.mjs）:
+      HTML の画面を 1920x1080 で撮って、そのシーンの映像にする（動く図・アニメーション用）
+  - video: 既に用意した MP4 をそのまま使う
+  - telop / subtitle（メンバー2の make_telop_srt.build_ass）:
+      テロップ（上部・大見出し）と字幕（下部・縁取り）を ASS にして、最後にまとめて焼き込む
+  - figure（メンバー3の動く図の代わり）: PNG を中央に重ねてフェードイン（仮実装）
+  - audio（メンバー4の代わり）: WAV を使う。無ければ無音（音声生成は未統合）
+  - SRT: subtitle から <出力>.srt を出す
 """
 import argparse
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
-FORMAT_VERSION = "0.2"
-# 字幕フォント。既定は Noto Sans JP（SIL OFL 1.1）。環境変数 MINATO_SUBTITLE_FONT で差し替え可能
+HERE = os.path.dirname(os.path.abspath(__file__))
+VENDOR_TELOP = os.path.join(HERE, "vendor", "member2_telop")
+VENDOR_RENDER = os.path.join(HERE, "vendor", "member1_export", "scripts", "render.mjs")
+sys.path.insert(0, VENDOR_TELOP)
+import make_telop_srt as telop  # noqa: E402  (メンバー2のツール)
+
+FORMAT_VERSION = "0.3"
+# 字幕・テロップのフォント。既定は Noto Sans JP（SIL OFL 1.1）。環境変数で差し替え可能
 SUBTITLE_FONT = os.environ.get("MINATO_SUBTITLE_FONT", "Noto Sans JP")
-SUBTITLE_SIZE = int(os.environ.get("MINATO_SUBTITLE_SIZE", "32"))
 DEFAULTS = {"width": 1280, "height": 720, "fps": 30}
 SCENE_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 TEXT_FIELDS = ("narration", "telop", "subtitle")
-PATH_FIELDS = ("video", "figure", "audio")
+PATH_FIELDS = ("html", "video", "figure", "audio")
 MAX_DURATION = 600.0
 
 
@@ -105,6 +112,9 @@ def validate(data, base_dir):
                 errors.append(f"{label}.{field} のファイルが見つかりません: {value}")
             clean[field] = full
 
+        if clean.get("html") and clean.get("video"):
+            errors.append(f"{label}: html と video は同時に指定できません")
+
         norm_scenes.append(clean)
 
     if errors:
@@ -120,64 +130,67 @@ def load_script(path):
     return validate(data, base_dir=os.path.dirname(os.path.abspath(path)))
 
 
-def _require_ffmpeg():
-    for tool in ("ffmpeg", "ffprobe"):
+def _require_tools(*tools):
+    for tool in tools:
         if shutil.which(tool) is None:
-            raise RuntimeError(f"{tool} が見つかりません。ffmpeg をインストールしてください")
+            raise RuntimeError(f"{tool} が見つかりません。インストールしてください")
 
 
 def _run(cmd, cwd=None):
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=cwd)
     if proc.returncode != 0:
-        raise RuntimeError(f"ffmpeg が失敗しました:\n{proc.stderr[-2000:]}")
+        raise RuntimeError(f"{os.path.basename(cmd[0])} が失敗しました:\n{proc.stderr[-2000:]}")
+
+
+def _render_html(scene, cfg, out_mp4, workdir):
+    """html シーン: メンバー1の render.mjs で画面を撮って MP4（1920x1080）にする。"""
+    _require_tools("node")
+    frames = os.path.join(workdir, f"frames_{scene['id']}")
+    _run(["node", VENDOR_RENDER, "--html", scene["html"], "--out", frames,
+          "--fps", str(cfg["fps"]), "--duration", str(scene["duration"]), "--mp4", out_mp4])
 
 
 def _render_scene(scene, cfg, out_path, workdir):
-    """1 シーンを尺・解像度・fps を揃えた MP4 にする。字幕は画面下部に焼き込む。"""
+    """1 シーンを尺・解像度・fps を揃えた MP4 にする（字幕は後段でまとめて焼き込む）。"""
     w, h, fps = cfg["width"], cfg["height"], cfg["fps"]
     dur = scene["duration"]
+
+    # html があれば先にメンバー1の撮影で映像を作り、それを映像入力として使う
+    video_src = scene["video"]
+    if scene["html"]:
+        video_src = os.path.join(workdir, f"html_{scene['id']}.mp4")
+        _render_html(scene, cfg, video_src, workdir)
+
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
 
-    # 入力0: 映像（メンバー1の出力 or 単色カード）
-    if scene["video"]:
-        cmd += ["-stream_loop", "-1", "-i", scene["video"]]
+    # 入力0: 映像（html の撮影 / video / 単色カード）
+    if video_src:
+        cmd += ["-stream_loop", "-1", "-i", video_src]
     else:
         cmd += ["-f", "lavfi", "-t", str(dur), "-i", f"color=c=0x202020:s={w}x{h}:r={fps}"]
 
-    # 入力1: 音声（メンバー4の出力 or 無音）
+    # 入力1: 音声（メンバー4の代わり：WAV or 無音）
     if scene["audio"]:
         cmd += ["-i", scene["audio"]]
     else:
         cmd += ["-f", "lavfi", "-t", str(dur), "-i", "anullsrc=r=48000:cl=stereo"]
 
-    # 入力2: 図（メンバー3の出力。任意）
+    # 入力2: 図（メンバー3の代わり：PNG。任意）
     has_figure = bool(scene["figure"])
     if has_figure:
         cmd += ["-loop", "1", "-i", scene["figure"]]
 
     base = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=decrease,"
             f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p")
-    # 図: 中央に 80% 以内で重ね、0.5 秒かけてフェードインさせる（最小の「動く図」）
+    # 図: 中央に 80% 以内で重ね、0.5 秒かけてフェードイン
     if has_figure:
         max_w, max_h = int(w * 0.8), int(h * 0.8)
         filter_complex = (
             f"[2:v]scale='min({max_w},iw)':'min({max_h},ih)':force_original_aspect_ratio=decrease,"
             f"format=rgba,fade=t=in:st=0:d=0.5:alpha=1[fig];"
-            f"{base}[bg];[bg][fig]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v0]")
+            f"{base}[bg];[bg][fig]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v]")
     else:
-        filter_complex = base + "[v0]"
-
-    # 字幕: 画面下部に焼き込む（subtitle が空なら何もしない）。SRT は作業フォルダの sub.srt を読む
-    subtitle = scene.get("subtitle", "").strip()
-    if subtitle:
-        srt_name = "sub.srt"
-        with open(os.path.join(workdir, srt_name), "w", encoding="utf-8") as f:
-            f.write(f"1\n{_srt_time(0)} --> {_srt_time(dur)}\n{subtitle}\n")
-        filter_complex += (f";[v0]subtitles=filename={srt_name}:force_style='"
-                           f"FontName={SUBTITLE_FONT},FontSize={SUBTITLE_SIZE},Alignment=2,"
-                           f"MarginV={int(h * 0.06)},Outline=2,Shadow=0'[v]")
-    else:
-        filter_complex += ";[v0]null[v]"
+        filter_complex = base + "[v]"
 
     filter_complex += ";[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]"
 
@@ -212,9 +225,38 @@ def write_srt(script, srt_path):
     return srt_path
 
 
+def _telop_rows(script):
+    """台本のシーンを、メンバー2のツールが読む行（開始・終了・テロップ・字幕）に変換する。"""
+    rows, start = [], 0.0
+    for i, scene in enumerate(script["scenes"], start=1):
+        end = start + scene["duration"]
+        telop_text = scene["telop"].strip()
+        subtitle = scene["subtitle"].strip()
+        if telop_text or subtitle:
+            # メンバー2の ASS は「ナレーション」列を下部字幕に使うので、台本の subtitle をそこへ入れる
+            rows.append(telop.Row(i, scene["id"], start, end, telop_text, subtitle))
+        start = end
+    return rows
+
+
+def _burn_telop_and_subtitles(script, concat_mp4, out_path, tmp):
+    """メンバー2の ASS を作って最終 MP4 に焼き込む。字幕もテロップも無ければそのままコピー。"""
+    rows = _telop_rows(script)
+    if not rows:
+        shutil.copyfile(concat_mp4, out_path)
+        return
+    _require_tools("ffmpeg")
+    ass_text = telop.build_ass(rows, max_chars=20, max_lines=2, font=SUBTITLE_FONT,
+                               width=script["width"], height=script["height"])
+    with open(os.path.join(tmp, telop.ASS_FILENAME), "w", encoding="utf-8", newline="\n") as f:
+        f.write(ass_text)
+    burned = telop.burn_subtitles(pathlib.Path(concat_mp4), pathlib.Path(tmp))
+    shutil.move(str(burned), out_path)
+
+
 def build(script, out_path):
-    """正規化済み台本から MP4 を作る。"""
-    _require_ffmpeg()
+    """正規化済み台本から MP4 を作る（テロップ・字幕は最後に焼き込み、SRT も出す）。"""
+    _require_tools("ffmpeg", "ffprobe")
     out_dir = os.path.dirname(os.path.abspath(out_path))
     os.makedirs(out_dir, exist_ok=True)
 
@@ -231,8 +273,11 @@ def build(script, out_path):
                 escaped = part.replace("'", "'\\''")
                 f.write(f"file '{escaped}'\n")
 
+        concat_mp4 = os.path.join(tmp, "concat.mp4")
         _run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-              "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", out_path])
+              "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", concat_mp4])
+        _burn_telop_and_subtitles(script, concat_mp4, out_path, tmp)
+
     write_srt(script, os.path.splitext(out_path)[0] + ".srt")
     return out_path
 
@@ -275,6 +320,9 @@ def main(argv=None):
         build(script, args.output)
     except RuntimeError as e:
         print(str(e), file=sys.stderr)
+        return 1
+    except subprocess.CalledProcessError as e:
+        print(f"外部ツールが失敗しました: {e}", file=sys.stderr)
         return 1
     print(f"書き出し完了: {args.output}")
     return 0

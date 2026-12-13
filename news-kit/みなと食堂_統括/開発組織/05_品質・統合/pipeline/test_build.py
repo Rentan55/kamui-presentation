@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 import build
+import make_telop_srt as telop  # メンバー2のツール（vendor/member2_telop）
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXAMPLE = os.path.join(HERE, "..", "examples", "script.example.json")
@@ -41,7 +42,7 @@ class ValidateTest(unittest.TestCase):
 
     def _script(self, **overrides):
         data = {
-            "format_version": "0.2",
+            "format_version": "0.3",
             "scenes": [{"id": "s01", "duration": 1.5}],
         }
         data.update(overrides)
@@ -116,7 +117,7 @@ class BuildTest(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _build(self, scenes, **overrides):
-        data = {"format_version": "0.2", "scenes": scenes}
+        data = {"format_version": "0.3", "scenes": scenes}
         data.update(overrides)
         path = os.path.join(self.tmp, "script.json")
         with open(path, "w", encoding="utf-8") as f:
@@ -155,6 +156,54 @@ class BuildTest(unittest.TestCase):
         # voice.wav は 1 秒。シーンは 3 秒あるので無音で埋まり、全体は 3 秒になること
         out = self._build([{"id": "s1", "duration": 3.0, "audio": "voice.wav"}])
         self.assertAlmostEqual(build.probe_duration(out), 3.0, delta=0.2)
+
+
+class IntegrationTest(unittest.TestCase):
+    """統合で増えた部分：テロップ（メンバー2 ASS）・html 検証・html 撮影（メンバー1）。"""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_telop_rows_map_subtitle_to_narration_column(self):
+        script = build.validate({"format_version": "0.3", "scenes": [
+            {"id": "a", "duration": 2.0, "telop": "見出し", "subtitle": "字幕"},
+            {"id": "b", "duration": 1.0},
+        ]}, self.tmp)
+        rows = build._telop_rows(script)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0].start, rows[0].end), (0.0, 2.0))
+        self.assertEqual((rows[0].telop, rows[0].narration), ("見出し", "字幕"))
+        ass = telop.build_ass(rows, 20, 2, "Noto Sans JP")
+        self.assertIn("Telop,Noto Sans JP", ass)
+        self.assertIn("Subtitle,Noto Sans JP", ass)
+
+    def test_html_and_video_together_is_rejected(self):
+        for name in ("clip.mp4", "page.html"):
+            open(os.path.join(self.tmp, name), "w").close()
+        data = {"format_version": "0.3", "scenes": [
+            {"id": "s1", "duration": 1, "html": "page.html", "video": "clip.mp4"}]}
+        with self.assertRaises(build.ScriptError) as ctx:
+            build.validate(data, self.tmp)
+        self.assertIn("同時に指定できません", str(ctx.exception))
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and os.environ.get("PLAYWRIGHT_MODULE"),
+                     "ffmpeg と PLAYWRIGHT_MODULE（Playwright の場所）が必要")
+class HtmlSceneTest(unittest.TestCase):
+    def test_html_demo_builds_with_expected_length(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            script = build.load_script(os.path.join(HERE, "..", "examples", "script.html-demo.json"))
+            out = os.path.join(tmp, "demo.mp4")
+            build.build(script, out)
+            expected = sum(s["duration"] for s in script["scenes"])
+            self.assertAlmostEqual(build.probe_duration(out), expected, delta=0.25)
+            self.assertTrue(os.path.isfile(os.path.splitext(out)[0] + ".srt"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":
