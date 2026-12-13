@@ -1,0 +1,37 @@
+{
+  "format_version": "0.3",
+  "title": "図テンプレートのデモ（メンバー3）",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "c01-table",
+      "duration": 3.3,
+      "chart": "assets/member3/comparison-table.html",
+      "telop": "比較",
+      "subtitle": "方式ごとの評価を比べる"
+    },
+    {
+      "id": "c02-cards",
+      "duration": 2.66,
+      "chart": "assets/member3/number-cards.html",
+      "telop": "数字",
+      "subtitle": "今月の主要な数字"
+    },
+    {
+      "id": "c03-flow",
+      "duration": 4.4,
+      "chart": "assets/member3/flow-diagram.html",
+      "telop": "流れ",
+      "subtitle": "仕事の流れを5ステップで"
+    },
+    {
+      "id": "c04-bar",
+      "duration": 2.93,
+      "chart": "assets/member3/bar-chart.html",
+      "telop": "来店数",
+      "subtitle": "12月は最大の 860 人"
+    }
+  ]
+}

@@ -234,7 +234,7 @@ class IntegrationTest(unittest.TestCase):
             {"id": "s1", "duration": 1, "html": "page.html", "video": "clip.mp4"}]}
         with self.assertRaises(build.ScriptError) as ctx:
             build.validate(data, self.tmp)
-        self.assertIn("同時に指定できません", str(ctx.exception))
+        self.assertIn("同時に 2 つ以上", str(ctx.exception))
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and os.environ.get("PLAYWRIGHT_MODULE"),
@@ -249,6 +249,43 @@ class HtmlSceneTest(unittest.TestCase):
             expected = sum(s["duration"] for s in script["scenes"])
             self.assertAlmostEqual(build.probe_duration(out), expected, delta=0.25)
             self.assertTrue(os.path.isfile(os.path.splitext(out)[0] + ".srt"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class ChartValidateTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        for name in ("clip.mp4", "page.html", "tpl.html"):
+            open(os.path.join(self.tmp, name), "w").close()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_chart_and_html_together_is_rejected(self):
+        data = {"format_version": "0.3", "scenes": [
+            {"id": "s1", "duration": 1, "chart": "tpl.html", "html": "page.html"}]}
+        with self.assertRaises(build.ScriptError) as ctx:
+            build.validate(data, self.tmp)
+        self.assertIn("同時に 2 つ以上", str(ctx.exception))
+
+    def test_chart_alone_is_accepted(self):
+        data = {"format_version": "0.3", "scenes": [{"id": "s1", "duration": 1, "chart": "tpl.html"}]}
+        norm = build.validate(data, self.tmp)
+        self.assertTrue(norm["scenes"][0]["chart"].endswith("tpl.html"))
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("node") and os.environ.get("MINATO_NODE_PATH"),
+                     "ffmpeg・node と MINATO_NODE_PATH（playwright の親フォルダ）が必要")
+class ChartSceneTest(unittest.TestCase):
+    def test_chart_demo_builds_with_expected_length(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            script = build.load_script(os.path.join(HERE, "..", "examples", "script.chart-demo.json"))
+            out = os.path.join(tmp, "chart.mp4")
+            build.build(script, out)
+            expected = sum(s["duration"] for s in script["scenes"])
+            self.assertAlmostEqual(build.probe_duration(out), expected, delta=0.25)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

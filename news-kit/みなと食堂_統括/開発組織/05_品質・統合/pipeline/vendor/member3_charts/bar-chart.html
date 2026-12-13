@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棒グラフテンプレート（1920×1080・データ駆動）</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1d2330; --muted:#6b7280; --grid:#e5e7eb;
+    --bar:#9fb3c8; --bar-hi:#1f3a5f;
+    --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --grid:#2a3140; --bar:#4b5b72; --bar-hi:#7fb0e6;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141820; --ink:#e8ebf1; --muted:#9aa3b2; --grid:#2a3140; --bar:#4b5b72; --bar-hi:#7fb0e6;
+  }
+  html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font-family:var(--font);}
+  .frame{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  .slide{width:1920px;height:1080px;flex:none;box-sizing:border-box;background:var(--bg);color:var(--ink);
+    padding:80px 120px;display:flex;flex-direction:column;transform-origin:center center;}
+  h1{font-size:56px;margin:0 0 8px;font-weight:700;}
+  .lead{font-size:26px;color:var(--muted);margin:0 0 40px;}
+  .chart{position:relative;flex:1;margin-left:90px;border-bottom:3px solid var(--ink);}
+  .gridline{position:absolute;left:0;right:0;border-top:2px solid var(--grid);}
+  .tick{position:absolute;left:-90px;transform:translateY(50%);font-size:22px;color:var(--muted);width:76px;text-align:right;}
+  .bars{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 40px;}
+  .col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:180px;}
+  .val{font-size:30px;font-weight:700;margin-bottom:10px;font-variant-numeric:tabular-nums;opacity:0;}
+  .bar{width:120px;height:0;background:var(--bar);border-radius:10px 10px 0 0;}
+  .bar.hi{background:var(--bar-hi);}
+  .cat{position:absolute;bottom:-56px;font-size:26px;text-align:center;width:180px;}
+  .foot{font-size:22px;color:var(--muted);margin-top:90px;}
+</style>
+</head>
+<body>
+<div class="frame">
+  <section class="slide" id="slide">
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="chart" id="chart"><div class="bars" id="bars"></div></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</div>
+<!-- 中身はこのデータファイルだけで決まる（データ形式は data/bar.js の中を参照） -->
+<script src="data/bar.js"></script>
+<script>
+  var D = window.SLIDE_DATA;
+  function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function prog(t, s, d){ return clamp01((t - s) / d); }
+  function ease(x){ return 1 - Math.pow(1 - x, 3); }
+
+  // ---- 組み立て：目盛りと棒を作る ----
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('lead').textContent = D.lead;
+  document.getElementById('foot').textContent = D.footnote;
+  var chart = document.getElementById('chart');
+  var bars = document.getElementById('bars');
+  var ceil = 0;
+  D.data.forEach(function(d){ if (d.value > ceil) ceil = d.value; });
+  for (var i = 0; i <= D.ticks; i++) {
+    var ratio = i / D.ticks;
+    var line = document.createElement('div'); line.className = 'gridline'; line.style.bottom = (ratio * 100) + '%';
+    chart.insertBefore(line, bars);
+    var tk = document.createElement('div'); tk.className = 'tick'; tk.style.bottom = (ratio * 100) + '%';
+    tk.textContent = Math.round(ceil * ratio).toLocaleString('ja-JP');
+    chart.insertBefore(tk, bars);
+  }
+  var barEls = [], valEls = [], pcts = [];
+  D.data.forEach(function(d){
+    var col = document.createElement('div'); col.className = 'col';
+    var val = document.createElement('div'); val.className = 'val'; val.textContent = d.value.toLocaleString('ja-JP');
+    var bar = document.createElement('div'); bar.className = 'bar' + (d.highlight ? ' hi' : '');
+    var cat = document.createElement('div'); cat.className = 'cat'; cat.textContent = d.label;
+    col.appendChild(val); col.appendChild(bar); col.appendChild(cat);
+    bars.appendChild(col);
+    barEls.push(bar); valEls.push(val); pcts.push(d.value / ceil * 100);
+  });
+
+  // ---- 動き：棒が下から伸びる → 数値 ----
+  function render(t){
+    barEls.forEach(function(b, i){
+      var start = 300 + i * 220;
+      b.style.height = (pcts[i] * ease(prog(t, start, 900))) + '%';
+      valEls[i].style.opacity = prog(t, start + 700, 300);
+    });
+  }
+  DURATION = 300 + (barEls.length - 1) * 220 + 900 + 300 + 300;
+
+  (function boot(){
+    var slide = document.getElementById('slide');
+    function fit(){ var k = Math.min(innerWidth / 1920, innerHeight / 1080); slide.style.transform = 'scale(' + k + ')'; }
+    addEventListener('resize', fit); fit();
+    var q = new URLSearchParams(location.search);
+    if (q.has('t')) { render(+q.get('t')); return; }
+    var t0 = null;
+    function frame(now){ if (t0 === null) t0 = now; var t = Math.min(now - t0, DURATION); render(t); if (t < DURATION) requestAnimationFrame(frame); }
+    render(0); requestAnimationFrame(frame);
+  })();
+  window.render = render;
+  window.DURATION = DURATION;
+</script>
+</body>
+</html>

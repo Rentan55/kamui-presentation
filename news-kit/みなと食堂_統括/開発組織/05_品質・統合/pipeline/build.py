@@ -32,6 +32,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 VENDOR_TELOP = os.path.join(HERE, "vendor", "member2_telop")
 VENDOR_RENDER = os.path.join(HERE, "vendor", "member1_export", "scripts", "render.mjs")
+VENDOR_CHART_EXPORT = os.path.join(HERE, "vendor", "member3_charts", "export", "export.cjs")
 sys.path.insert(0, VENDOR_TELOP)
 import make_telop_srt as telop  # noqa: E402  (メンバー2のツール)
 import tts  # noqa: E402  (ナレーション音声。pyopenjtalk があるときだけ動く)
@@ -42,7 +43,7 @@ SUBTITLE_FONT = os.environ.get("MINATO_SUBTITLE_FONT", "Noto Sans JP")
 DEFAULTS = {"width": 1280, "height": 720, "fps": 30}
 SCENE_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 TEXT_FIELDS = ("narration", "telop", "subtitle")  # narration は読み上げ原稿（音声が無いとき TTS に使う）
-PATH_FIELDS = ("html", "video", "figure", "audio")
+PATH_FIELDS = ("html", "chart", "video", "figure", "audio")
 MAX_DURATION = 600.0
 
 
@@ -129,8 +130,9 @@ def validate(data, base_dir):
                 errors.append(f"{label}.{field} のファイルが見つかりません: {value}")
             clean[field] = full
 
-        if clean.get("html") and clean.get("video"):
-            errors.append(f"{label}: html と video は同時に指定できません")
+        given = [f for f in ("html", "chart", "video") if clean.get(f)]
+        if len(given) > 1:
+            errors.append(f"{label}: html・chart・video は同時に 2 つ以上指定できません（{', '.join(given)}）")
 
         norm_scenes.append(clean)
 
@@ -167,6 +169,28 @@ def _render_html(scene, cfg, out_mp4, workdir):
           "--fps", str(cfg["fps"]), "--duration", str(scene["duration"]), "--mp4", out_mp4])
 
 
+def _render_chart(scene, cfg, out_mp4, workdir):
+    """chart シーン: メンバー3のテンプレート（window.render(t)）を書き出し、そのシーンの映像にする。
+    テンプレートの長さ（DURATION）と台本の duration が違うと、警告を出す。"""
+    _require_tools("node")
+    out_dir = os.path.join(workdir, f"chart_{scene['id']}")
+    env = dict(os.environ)
+    if os.environ.get("MINATO_NODE_PATH"):
+        env["NODE_PATH"] = os.environ["MINATO_NODE_PATH"]  # export.cjs は require('playwright') を使う
+    proc = subprocess.run(["node", VENDOR_CHART_EXPORT, scene["chart"], "--out", out_dir,
+                           "--fps", str(cfg["fps"])],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+    if proc.returncode != 0:
+        raise RuntimeError(f"チャート書き出しに失敗しました（{scene['id']}）:\n{proc.stderr[-2000:]}")
+    src = os.path.join(out_dir, "video.mp4")
+    tpl = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                "-of", "default=noprint_wrappers=1:nokey=1", src],
+                               stdout=subprocess.PIPE, text=True, check=True).stdout.strip())
+    if abs(tpl - scene["duration"]) > 0.1:
+        print(f"警告: {scene['id']}: テンプレートの長さ {tpl:.2f} 秒と台本の duration {scene['duration']} 秒が違います", file=sys.stderr)
+    shutil.copyfile(src, out_mp4)
+
+
 def _narration_audio(scene, workdir):
     """台本の narration を読み上げて WAV にする（audio 指定があればそれを優先）。読み上げできなければ None。"""
     if scene["audio"] or not scene["narration"].strip():
@@ -180,7 +204,8 @@ def _narration_audio(scene, workdir):
 
 
 def _render_scene(scene, cfg, out_path, workdir):
-    """1 シーンを尺・解像度・fps を揃えた MP4 にする（字幕は後段でまとめて焼き込む）。"""
+    """1 シーンを尺・解像度・fps を揃えた MP4 にする（字幕は後段でまとめて焼き込む）。
+    映像の出どころは html（メンバー1）・chart（メンバー3）・video（既成）・無ければ単色カード。"""
     w, h, fps = cfg["width"], cfg["height"], cfg["fps"]
     dur = scene["duration"]
     scene = dict(scene, audio=_narration_audio(scene, workdir))
@@ -190,6 +215,9 @@ def _render_scene(scene, cfg, out_path, workdir):
     if scene["html"]:
         video_src = os.path.join(workdir, f"html_{scene['id']}.mp4")
         _render_html(scene, cfg, video_src, workdir)
+    elif scene["chart"]:
+        video_src = os.path.join(workdir, f"chart_{scene['id']}.mp4")
+        _render_chart(scene, cfg, video_src, workdir)
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
 
