@@ -11,9 +11,12 @@ def plate(d):
 img,d=r.new(); plate(d)
 d.ellipse((290,140,470,330),outline=G,width=3); r.text(d,(340,225),"ご飯",size=18)
 d.ellipse((510,150,670,320),outline=G,width=2,fill=None); r.text(d,(560,225),"空き",size=16)
+# しゃもじで炊いておいたご飯をよそう
+d.ellipse((90,190,170,260),outline=G,width=3); d.line((60,140,110,205),fill=G,width=5)
+r.arrow(d,(175,225),(285,225)); r.text(d,(70,270),"しゃもじ",size=16); r.text(d,(60,295),"炊いたご飯をよそう",size=14)
 r.text(d,(40,60),"真上から（俯瞰）",size=16)
 r.band(d,"normal","ご飯は片側に寄せて盛る")
-r.subtitle(d,'ご飯を片側に寄せて盛り、'); r.finish(img,d,23,"2:25","2:29",O+"cut_23.png")
+r.subtitle(d,'温かいご飯を片側に寄せて盛り、'); r.finish(img,d,23,"2:25","2:29",O+"cut_23.png")
 # cut_24
 img,d=r.new(); plate(d)
 d.ellipse((290,140,470,330),outline=G,width=3); r.text(d,(340,225),"ご飯",size=18)

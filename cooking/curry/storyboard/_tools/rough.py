@@ -74,15 +74,46 @@ def _blend_rect(d, box, rgb, alpha, radius=0, outline=None):
 def text(d, xy, s, size=20, fill=GRAY, anchor="la"):
     d.text(xy, s, font=font(size), fill=fill, anchor=anchor)
 
-def num_box(d, s, size=24):
-    _STATE.setdefault('overlay', []).append(lambda: _num_box(d, s, size))
+FIRE_ORANGE = "#FF7A2F"; FIRE_YELLOW = "#FFD54A"
+FIRE_CELL = 34   # 火加減アイコンの幅（枠内の文字の左）
 
-def _num_box(d, s, size=24):
+def _flame(d, cx, base, w, h):
+    """炎1つ（しずく形）。cx=中心x、base=下端y。外側 #FF7A2F・内側 #FFD54A。"""
+    pts = [(0.5, 0), (0.72, 0.32), (0.92, 0.6), (0.82, 0.9), (0.5, 1.0), (0.18, 0.9), (0.08, 0.6), (0.28, 0.34)]
+    def poly(sw, sh, dy=0):
+        return [(cx - sw/2 + px*sw, base - sh + py*sh - dy) for px, py in pts]
+    d.polygon(poly(w, h), fill=FIRE_ORANGE, outline=BROWN)
+    d.polygon(poly(w*0.5, h*0.55), fill=FIRE_YELLOW)
+
+def _fire_icon(d, x, cy, fire):
+    """火加減アイコン（C-FIRE）。弱=小さい炎1つ、中=中くらい、強=大きい炎、止=炎に斜線。x=セル左端、cy=縦中心。"""
+    cx = x + FIRE_CELL/2 - 2
+    if fire == "弱":
+        _flame(d, cx, cy + 9, 12, 16)
+    elif fire == "中":
+        _flame(d, cx, cy + 13, 18, 24)
+    elif fire == "強":
+        _flame(d, cx, cy + 15, 26, 30)
+    elif fire == "止":
+        _flame(d, cx, cy + 13, 18, 24)
+        d.line([(cx - 14, cy + 14), (cx + 14, cy - 14)], fill=CHUI, width=4)
+    else:
+        raise ValueError(fire)
+
+def num_box(d, s, size=24, fire=None):
+    """左上の数値枠。fire=None|"弱"|"中"|"強"|"止" で枠内の文字の左に火加減アイコンを描く。"""
+    _STATE.setdefault('overlay', []).append(lambda: _num_box(d, s, size, fire))
+
+def _num_box(d, s, size=24, fire=None):
     """数値テロップ（左上）: 四角い枠。"""
     f = font(size); x, y = int(W*.05)+10, int(H*.05)+10
-    bb = d.textbbox((x+10, y+6), s, font=f)
-    d.rectangle([x, y, bb[2]+10, bb[3]+8], outline=BROWN, width=3)
-    d.text((x+10, y+6), s, font=f, fill="white", stroke_width=3, stroke_fill=BROWN)
+    tx = x + 10 + (FIRE_CELL if fire else 0)
+    bb = d.textbbox((tx, y+6), s, font=f)
+    bottom = bb[3] + 8
+    d.rectangle([x, y, bb[2]+10, bottom], outline=BROWN, width=3)
+    if fire:
+        _fire_icon(d, x + 8, (y + bottom) / 2, fire)
+    d.text((tx, y+6), s, font=f, fill="white", stroke_width=3, stroke_fill=BROWN)
 
 def band(d, kind, s, row=0, size=26):
     _STATE.setdefault('overlay', []).append(lambda: _band(d, kind, s, row, size))
