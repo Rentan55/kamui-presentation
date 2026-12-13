@@ -100,7 +100,7 @@ python3 -m unittest -v test_build.py
 
 - 字幕（`subtitle`）とテロップ（`telop`）は、メンバー2の ASS で焼き込む。SRT（`<出力>.srt`）も出す。
 - シーン間はカットのみ（フェードなし）。
-- メンバー4 の読み上げは、pyopenjtalk 未導入のため実動作未確認。
+- 読み上げ（pyopenjtalk・HTS voice Mei）は、映像側の環境で動作確認済み（映像組織の theme-03）。開発側の環境では未導入のため、この repo では実行確認していない。
 
 ## 公開について
 
