@@ -142,6 +142,15 @@ class BuildTest(unittest.TestCase):
         ])
         self.assertAlmostEqual(build.probe_duration(out), 4.5, delta=0.25)
 
+    def test_subtitle_burn_in_and_srt_together(self):
+        out = self._build([
+            {"id": "s1", "duration": 1.5, "subtitle": "字幕テスト", "figure": "fig.png"},
+            {"id": "s2", "duration": 1.0, "subtitle": ""},
+        ])
+        self.assertAlmostEqual(build.probe_duration(out), 2.5, delta=0.2)
+        with open(os.path.splitext(out)[0] + ".srt", encoding="utf-8") as f:
+            self.assertIn("字幕テスト", f.read())
+
     def test_audio_shorter_than_scene_is_padded(self):
         # voice.wav は 1 秒。シーンは 3 秒あるので無音で埋まり、全体は 3 秒になること
         out = self._build([{"id": "s1", "duration": 3.0, "audio": "voice.wav"}])

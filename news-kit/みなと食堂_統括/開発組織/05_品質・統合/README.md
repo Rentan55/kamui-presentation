@@ -36,6 +36,24 @@ python3 build.py build ../examples/script.example.json -o ../out/example.mp4
 python3 -m unittest -v test_build.py
 ```
 
+### 最小版の動き（台本 1 本 → MP4）
+
+`build` 1 コマンドで、次をまとめて行います。
+
+1. 図（figure の PNG）を中央に重ね、0.5 秒かけてフェードイン（最小の「動く図」）
+2. 字幕（subtitle）を画面下部に焼き込む
+3. MP4 を書き出し、同じ名前の `.srt` も出す
+
+字幕フォントは **Noto Sans JP**（SIL Open Font License 1.1・商用利用可）が既定です。
+フォントは本リポジトリに同梱していません。使う環境で各自インストールしてください。
+
+- インストール例（Debian/Ubuntu）：`sudo apt-get install fonts-noto-cjk`（Noto CJK 系。Noto Sans JP を含む）
+- 別のフォントを使うときは環境変数で指定：`MINATO_SUBTITLE_FONT="フォント名" python3 build.py build ...`
+- フォントが無い場合、ffmpeg（libass）は別のフォントで代用し、日本語が崩れることがあります。
+
+ライセンス表記：Noto Sans JP / Noto CJK は SIL Open Font License 1.1 です。
+（IPAGothic はテスト時の表示確認にだけ使い、同梱はしていません。）
+
 ## 台本の書き方（最小例）
 
 ```json
@@ -55,7 +73,7 @@ python3 -m unittest -v test_build.py
 
 ## 現時点の制限
 
-- 字幕（`subtitle`）・テロップ（`telop`）は**焼き込みしていない**（検証と SRT 出力のみ。フォント選定待ち）。字幕は SRT（`<出力>.srt`）として自動で書き出す。
+- 字幕（`subtitle`）は焼き込みと SRT（`<出力>.srt`）の両方で出力する。テロップ（`telop`）は検証のみ（焼き込みは未実装）。
 - シーン間はカットのみ（フェードなし）。
 - 映像・音声・図の実物（メンバー1〜4）とは、まだ通していない。
 

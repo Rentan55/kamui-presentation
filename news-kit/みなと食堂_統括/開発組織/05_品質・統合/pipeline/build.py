@@ -26,6 +26,9 @@ import sys
 import tempfile
 
 FORMAT_VERSION = "0.2"
+# 字幕フォント。既定は Noto Sans JP（SIL OFL 1.1）。環境変数 MINATO_SUBTITLE_FONT で差し替え可能
+SUBTITLE_FONT = os.environ.get("MINATO_SUBTITLE_FONT", "Noto Sans JP")
+SUBTITLE_SIZE = int(os.environ.get("MINATO_SUBTITLE_SIZE", "32"))
 DEFAULTS = {"width": 1280, "height": 720, "fps": 30}
 SCENE_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 TEXT_FIELDS = ("narration", "telop", "subtitle")
@@ -121,14 +124,14 @@ def _require_ffmpeg():
             raise RuntimeError(f"{tool} が見つかりません。ffmpeg をインストールしてください")
 
 
-def _run(cmd):
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+def _run(cmd, cwd=None):
+    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=cwd)
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg が失敗しました:\n{proc.stderr[-2000:]}")
 
 
-def _render_scene(scene, cfg, out_path):
-    """1 シーンを尺・解像度・fps を揃えた MP4 にする。"""
+def _render_scene(scene, cfg, out_path, workdir):
+    """1 シーンを尺・解像度・fps を揃えた MP4 にする。字幕は画面下部に焼き込む。"""
     w, h, fps = cfg["width"], cfg["height"], cfg["fps"]
     dur = scene["duration"]
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
@@ -152,14 +155,28 @@ def _render_scene(scene, cfg, out_path):
 
     base = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=decrease,"
             f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p")
+    # 図: 中央に 80% 以内で重ね、0.5 秒かけてフェードインさせる（最小の「動く図」）
     if has_figure:
         max_w, max_h = int(w * 0.8), int(h * 0.8)
-        fig = (f"[2:v]scale='min({max_w},iw)':'min({max_h},ih)':force_original_aspect_ratio=decrease,"
-               f"format=rgba[fig];"
-               f"{base}[bg];[bg][fig]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v]")
-        filter_complex = fig
+        filter_complex = (
+            f"[2:v]scale='min({max_w},iw)':'min({max_h},ih)':force_original_aspect_ratio=decrease,"
+            f"format=rgba,fade=t=in:st=0:d=0.5:alpha=1[fig];"
+            f"{base}[bg];[bg][fig]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v0]")
     else:
-        filter_complex = base + "[v]"
+        filter_complex = base + "[v0]"
+
+    # 字幕: 画面下部に焼き込む（subtitle が空なら何もしない）。SRT は作業フォルダの sub.srt を読む
+    subtitle = scene.get("subtitle", "").strip()
+    if subtitle:
+        srt_name = "sub.srt"
+        with open(os.path.join(workdir, srt_name), "w", encoding="utf-8") as f:
+            f.write(f"1\n{_srt_time(0)} --> {_srt_time(dur)}\n{subtitle}\n")
+        filter_complex += (f";[v0]subtitles=filename={srt_name}:force_style='"
+                           f"FontName={SUBTITLE_FONT},FontSize={SUBTITLE_SIZE},Alignment=2,"
+                           f"MarginV={int(h * 0.06)},Outline=2,Shadow=0'[v]")
+    else:
+        filter_complex += ";[v0]null[v]"
+
     filter_complex += ";[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]"
 
     cmd += ["-filter_complex", filter_complex, "-map", "[v]", "-map", "[a]",
@@ -167,7 +184,7 @@ def _render_scene(scene, cfg, out_path):
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
             "-c:a", "aac", "-b:a", "128k",
             out_path]
-    _run(cmd)
+    _run(cmd, cwd=workdir)
 
 
 def _srt_time(seconds):
@@ -203,7 +220,7 @@ def build(script, out_path):
         parts = []
         for i, scene in enumerate(script["scenes"]):
             part = os.path.join(tmp, f"part{i:03d}.mp4")
-            _render_scene(scene, script, part)
+            _render_scene(scene, script, part, workdir=tmp)
             parts.append(part)
 
         list_path = os.path.join(tmp, "list.txt")
