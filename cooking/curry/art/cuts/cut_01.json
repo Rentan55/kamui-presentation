@@ -1,0 +1,38 @@
+{
+ "cut": "cut_01",
+ "start": 0.0,
+ "end": 4.0,
+ "keyframes": [
+  {
+   "file": "cut_01_1.png",
+   "from": 0.0,
+   "to": 1.0
+  },
+  {
+   "file": "cut_01_2.png",
+   "from": 1.0,
+   "to": 2.0
+  },
+  {
+   "file": "cut_01_1.png",
+   "from": 2.0,
+   "to": 3.0
+  },
+  {
+   "file": "cut_01_2.png",
+   "from": 3.0,
+   "to": 4.0
+  }
+ ],
+ "transition": "crossfade",
+ "crossfade_sec": 0.3,
+ "zoom": [
+  1.0,
+  1.05
+ ],
+ "zoom_center": [
+  960,
+  520
+ ],
+ "note": "湯気の位相違い2枚の交互切替（ゆらぎ）。タイトルは組み立てで重ねる（y160-300 は空けてある）"
+}

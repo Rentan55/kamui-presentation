@@ -1,0 +1,36 @@
+{
+ "cut": "cut_02",
+ "start": 4.0,
+ "end": 10.0,
+ "keyframes": [
+  {
+   "file": "cut_02_1.png",
+   "from": 0.0,
+   "to": 3.0,
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "file": "cut_02_2.png",
+   "from": 3.0,
+   "to": 6.0,
+   "zoom": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "transition": "crossfade",
+ "crossfade_sec": 0.5,
+ "zoom": [
+  1.0,
+  1.05
+ ],
+ "zoom_center": [
+  960,
+  445
+ ],
+ "note": "CU-11（俯瞰）は 100→105% ズームイン、CU-12 は静止（keyframes の zoom が優先）。クロスフェードは 3.0 秒の境目"
+}
