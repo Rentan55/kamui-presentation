@@ -214,12 +214,12 @@ class Cv:
 
 def strand(cv, x0, ybot, H, A, cyc, ph, w0, n=240):
     """1本の湯気。ybot=下端、H=全高（半円の先端込み）。"""
-    r0, r1 = w0, w0*0.7                      # 下端・上端の半幅
+    r0, r1 = w0, w0*0.5                      # 下端・上端の半幅
     y_a, y_b = ybot - r0, ybot - H + r1      # 中心線の両端
     C = []; Wd = []
     for i in range(n+1):
         t = i/n
-        C.append((x0 + A*math.sin(2*math.pi*cyc*t + ph), y_a + (y_b-y_a)*t)); Wd.append(w0*(1-0.3*t))
+        C.append((x0 + A*math.sin(2*math.pi*cyc*t + ph), y_a + (y_b-y_a)*t)); Wd.append(w0*(1-0.5*t))
     L, R = [], []
     for i, (x, y) in enumerate(C):
         a, b = C[max(i-1, 0)], C[min(i+1, n)]
@@ -238,12 +238,28 @@ def strand(cv, x0, ybot, H, A, cyc, ph, w0, n=240):
     if math.dist(top[0], L[n]) > math.dist(top[-1], L[n]): top = top[::-1]
     if math.dist(bot[0], R[0]) > math.dist(bot[-1], R[0]): bot = bot[::-1]
     poly = L + top + R[::-1] + bot
-    cv.solid(cv.mask_of(poly), WHITE)
-    cv.stroke(poly, LW, closed=True)
+    # 半透明: 塗り 白70%、縁 #4A2C1A 3px を 80%。上へ行くほど薄く（下端 1.0 → 先端 0.45）
+    S = cv.S; sz = cv.img.size
+    fm = cv.mask_of(poly)
+    sm = Image.new('L', sz, 0); d = ImageDraw.Draw(sm); q = [cv.P(p) for p in poly] + [cv.P(poly[0])]
+    d.line(q, fill=255, width=max(1, int(round(STEAM_LW*S))), joint='curve')
+    rr = STEAM_LW*S/2
+    for x, y in q[::2] + [q[-1]]:
+        d.ellipse((x-rr, y-rr, x+rr, y+rr), fill=255)
+    ytop, ybt = (ybot-H)*S, ybot*S
+    grad = Image.new('L', sz, 0); gd = ImageDraw.Draw(grad)
+    for yy in range(max(0, int(ytop)-2), min(sz[1], int(ybt)+3)):
+        t = min(1.0, max(0.0, (yy-ytop)/(ybt-ytop)))        # 0=先端 1=下端
+        gd.line([(0, yy), (sz[0], yy)], fill=int(255*(0.45+0.55*t)))
+    for m, col, al in ((fm, WHITE, 0.70), (sm, LINE, 0.80)):
+        a = ImageChops.multiply(m, grad).point(lambda v, al=al: int(v*al))
+        layer = Image.new('RGBA', sz, col + (0,)); layer.putalpha(a)
+        cv.img = Image.alpha_composite(cv.img, layer)
 
+STEAM_LW = 3                  # 湯気の縁の太さ（本体の縁 6px の半分）
 SPECS = {   # 名前: (全高, 帯の半幅, 振れ幅, 間隔)
-    'l': (220, 34, 13, 118),     # 大（皿用）高さ約220px。半幅34＝試作26の約1.3倍
-    's': (160, 25, 10, 86),      # 小（鍋用）高さ約160px
+    'l': (220, 20, 13, 100),     # 大（皿用）高さ約220px。半幅20（旧34の約6割）
+    's': (160, 15, 10, 72),      # 小（鍋用）高さ約160px。半幅15（旧25の約6割）
 }
 PHASES = {1: (0.4, 2.5, 4.4, (0.90, 1.0, 0.82)), 2: (3.0, 5.4, 1.2, (0.84, 0.92, 1.0))}
 

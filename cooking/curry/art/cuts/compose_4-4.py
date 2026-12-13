@@ -121,7 +121,7 @@ def cut_12():
 
 def steam45(b, n, x=960, y=268):
     nm = 'C-STEAM_steam_s_%d.png' % (1 + n % 2)
-    a = (119, 166) if nm.endswith('_1.png') else (123, 166)
+    _w, _h = Image.open(os.path.join(CM, nm)).size; a = (_w//2, _h)
     put_com(b, nm, a, (x, y), scale=0.7)
 
 # ================= cut_13 45度 中火：アクをお玉ですくう =================

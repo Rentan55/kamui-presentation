@@ -234,7 +234,7 @@ ON = True; OUTNAME = "CU-66.png"; HSCALE = 0.7; HROT = 15; HTARGET = (1440, 625)
 
 def draw(on):
     contents45(4 if on else 0)
-    paste_png('C-STEAM_steam_s_%d.png' % (1 if on else 2), ({1: (119, 166), 2: (123, 166)}[1 if on else 2]), (1020, 250), scale=0.7)
+    paste_png('C-STEAM_steam_s_%d.png' % (1 if on else 2), (lambda _s: (_s[0]//2, _s[1]))(Image.open(os.path.join(COMMON, 'C-STEAM_steam_s_%d.png' % (1 if on else 2))).size), (1020, 250), scale=0.7)
     paste_png('C-BG-STOVE-45_knob_%s.png' % ('on' if on else 'off'), (52, 66), (1400, 688))
     if on:
         paste_png('C-HAND_knob_turn.png', (133, 92), HTARGET, scale=HSCALE, rot=HROT)

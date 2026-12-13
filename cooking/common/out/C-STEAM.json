@@ -5,48 +5,48 @@
   "files": [
     {
       "file": "C-STEAM_steam_l_1.png",
-      "width": 322,
-      "height": 226,
+      "width": 256,
+      "height": 223,
       "anchor": "bottom_center",
       "anchor_xy": [
-        161,
-        226
+        128,
+        223
       ],
       "use": "皿用",
       "pair": "steam_l_1 と _2 を切り替えてゆらぎ"
     },
     {
       "file": "C-STEAM_steam_l_2.png",
-      "width": 333,
-      "height": 226,
+      "width": 266,
+      "height": 223,
       "anchor": "bottom_center",
       "anchor_xy": [
-        166,
-        226
+        133,
+        223
       ],
       "use": "皿用",
       "pair": "steam_l_1 と _2 を切り替えてゆらぎ"
     },
     {
       "file": "C-STEAM_steam_s_1.png",
-      "width": 239,
-      "height": 166,
+      "width": 187,
+      "height": 163,
       "anchor": "bottom_center",
       "anchor_xy": [
-        119,
-        166
+        93,
+        163
       ],
       "use": "鍋用",
       "pair": "steam_s_1 と _2 を切り替えてゆらぎ"
     },
     {
       "file": "C-STEAM_steam_s_2.png",
-      "width": 246,
-      "height": 166,
+      "width": 196,
+      "height": 163,
       "anchor": "bottom_center",
       "anchor_xy": [
-        123,
-        166
+        98,
+        163
       ],
       "use": "鍋用",
       "pair": "steam_s_1 と _2 を切り替えてゆらぎ"
