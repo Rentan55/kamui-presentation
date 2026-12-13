@@ -1,0 +1,17 @@
+{
+  "asset": "C-LOGO",
+  "version": "カレー用 本番（3本の基準）",
+  "note": "基準点は画像の上端中央。",
+  "files": [
+    {
+      "file": "C-LOGO_logo.png",
+      "width": 560,
+      "height": 155,
+      "anchor": "top_center",
+      "anchor_xy": [
+        280,
+        0
+      ]
+    }
+  ]
+}

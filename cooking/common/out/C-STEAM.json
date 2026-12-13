@@ -1,0 +1,55 @@
+{
+  "asset": "C-STEAM",
+  "version": "カレー用 本番（3本の基準）",
+  "note": "置く基準点は画像の下端中央（湯気の根もと）。",
+  "files": [
+    {
+      "file": "C-STEAM_steam_l_1.png",
+      "width": 322,
+      "height": 226,
+      "anchor": "bottom_center",
+      "anchor_xy": [
+        161,
+        226
+      ],
+      "use": "皿用",
+      "pair": "steam_l_1 と _2 を切り替えてゆらぎ"
+    },
+    {
+      "file": "C-STEAM_steam_l_2.png",
+      "width": 333,
+      "height": 226,
+      "anchor": "bottom_center",
+      "anchor_xy": [
+        166,
+        226
+      ],
+      "use": "皿用",
+      "pair": "steam_l_1 と _2 を切り替えてゆらぎ"
+    },
+    {
+      "file": "C-STEAM_steam_s_1.png",
+      "width": 239,
+      "height": 166,
+      "anchor": "bottom_center",
+      "anchor_xy": [
+        119,
+        166
+      ],
+      "use": "鍋用",
+      "pair": "steam_s_1 と _2 を切り替えてゆらぎ"
+    },
+    {
+      "file": "C-STEAM_steam_s_2.png",
+      "width": 246,
+      "height": 166,
+      "anchor": "bottom_center",
+      "anchor_xy": [
+        123,
+        166
+      ],
+      "use": "鍋用",
+      "pair": "steam_s_1 と _2 を切り替えてゆらぎ"
+    }
+  ]
+}

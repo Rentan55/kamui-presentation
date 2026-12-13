@@ -1,0 +1,18 @@
+{
+  "asset": "C-ENDCARD",
+  "version": "カレー用 本番（3本の基準）",
+  "note": "全面 1920x1080 不透明。",
+  "files": [
+    {
+      "file": "C-ENDCARD_curry.png",
+      "width": 1920,
+      "height": 1080,
+      "content_bbox": [
+        622,
+        60,
+        1298,
+        737
+      ]
+    }
+  ]
+}

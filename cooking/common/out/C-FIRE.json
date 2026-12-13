@@ -1,0 +1,107 @@
+{
+  "asset": "C-FIRE",
+  "version": "カレー用 本番（3本の基準）",
+  "note": "anchor_xy は画像左上からの基準点（px）。",
+  "files": [
+    {
+      "file": "C-FIRE_stove_top_weak.png",
+      "width": 174,
+      "height": 171,
+      "anchor_xy": [
+        87,
+        89
+      ],
+      "note": "俯瞰のコンロの炎。基準点=バーナー中心。鍋底半径の目安 130px"
+    },
+    {
+      "file": "C-FIRE_stove_top_mid.png",
+      "width": 261,
+      "height": 255,
+      "anchor_xy": [
+        131,
+        134
+      ],
+      "note": "俯瞰のコンロの炎。基準点=バーナー中心。鍋底半径の目安 130px"
+    },
+    {
+      "file": "C-FIRE_stove_top_strong.png",
+      "width": 261,
+      "height": 255,
+      "anchor_xy": [
+        131,
+        134
+      ],
+      "note": "俯瞰のコンロの炎。基準点=バーナー中心。鍋底半径の目安 130px"
+    },
+    {
+      "file": "C-FIRE_stove_45_weak.png",
+      "width": 340,
+      "height": 144,
+      "anchor_xy": [
+        170,
+        93
+      ],
+      "note": "斜め45度のコンロの炎。基準点=炎の輪の中心（ごとく面）。鍋底の高さの目安 100px"
+    },
+    {
+      "file": "C-FIRE_stove_45_mid.png",
+      "width": 348,
+      "height": 205,
+      "anchor_xy": [
+        174,
+        154
+      ],
+      "note": "斜め45度のコンロの炎。基準点=炎の輪の中心（ごとく面）。鍋底の高さの目安 100px"
+    },
+    {
+      "file": "C-FIRE_stove_45_strong.png",
+      "width": 359,
+      "height": 211,
+      "anchor_xy": [
+        180,
+        160
+      ],
+      "note": "斜め45度のコンロの炎。基準点=炎の輪の中心（ごとく面）。鍋底の高さの目安 100px"
+    },
+    {
+      "file": "C-FIRE_icon_weak.png",
+      "width": 32,
+      "height": 46,
+      "anchor_xy": [
+        16,
+        44
+      ],
+      "note": "火加減アイコン。基準点=炎の根もと中央"
+    },
+    {
+      "file": "C-FIRE_icon_mid.png",
+      "width": 42,
+      "height": 64,
+      "anchor_xy": [
+        21,
+        62
+      ],
+      "note": "火加減アイコン。基準点=炎の根もと中央"
+    },
+    {
+      "file": "C-FIRE_icon_strong.png",
+      "width": 72,
+      "height": 76,
+      "anchor_xy": [
+        36,
+        74
+      ],
+      "note": "火加減アイコン。基準点=炎の根もと中央"
+    },
+    {
+      "file": "C-FIRE_icon_off.png",
+      "width": 65,
+      "height": 73,
+      "anchor_xy": [
+        32,
+        68
+      ],
+      "note": "火加減アイコン。基準点=炎の根もと中央"
+    }
+  ]
+}
