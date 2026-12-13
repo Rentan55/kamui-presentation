@@ -1,11 +1,18 @@
-| NJ-30 | 絵（スライド） | 鍋で牛肉を炒める斜め45度。Emoji: Cut of meat、Chopsticks、Fire、Warning。PIL: 鍋・コンロ・火加減アイコン（中火） | cut_08 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Cut%20of%20meat/3D/cut_of_meat_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Chopsticks/3D/chopsticks_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Fire/3D/fire_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Warning/3D/warning_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | 炎はコンロ内のみ。油はね注意。離席しない |
-| NJ-31 | 絵（スライド） | 野菜を加えて炒める。Emoji: Potato、Onion、Carrot、Chopsticks。PIL: 鍋・じゃがいものツヤ（白い曲線）。ズームイン用に大きめの絵で作る | cut_09 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Onion/3D/onion_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Carrot/3D/carrot_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Chopsticks/3D/chopsticks_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | じゃがいもは水気を切ってから |
-| NJ-32 | 絵（スライド） | 俯瞰でしらたきとだし汁を加える。Emoji: Potato、Onion、Carrot、Cut of meat、Droplet。PIL: 丸い鍋・しらたき（白い線の束）・だし汁カップ・ラベル「だし汁」「しらたき」 | cut_10 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Onion/3D/onion_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Carrot/3D/carrot_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Cut%20of%20meat/3D/cut_of_meat_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Droplet/3D/droplet_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | しらたきの Emoji は無いので PIL。Spaghetti は使わない |
-| NJ-33 | 絵（スライド） | 俯瞰で煮立った鍋のアクをおたまですくう。Emoji: Bubbles。PIL: 丸い鍋・おたま・アクの泡・小皿 | cut_11 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Bubbles/3D/bubbles_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | - |
-| NJ-34 | 絵（スライド） | 計量スプーンの寄り。Emoji: Spoon。PIL: 鍋の一部・大きな計量スプーン | cut_12 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Spoon/3D/spoon_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | NJ-35 と重ねて使う |
-| NJ-35 | 絵（スライド） | 調味料の並び（酒・砂糖・みりん・しょうゆ）。Emoji: Sake（酒）。PIL: 砂糖・みりん・しょうゆのカード（文字ラベル）。Honey pot はみりんの代用にしない | cut_12 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Sake/3D/sake_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | 大さじの量は字幕（NJ-90）で出す |
-| NJ-36 | 絵（スライド） | 落としぶたをのせ、つまみを弱火へ。Emoji: Fire。PIL: 鍋・落としぶた・コンロのつまみ・手・火加減アイコン（強中弱） | cut_13 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Fire/3D/fire_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | 炎はコンロ内のみ |
-| NJ-37 | 絵（スライド） | 俯瞰で落としぶたの周りの煮汁が回る。Emoji: Bubbles、Timer clock。PIL: 鍋・落としぶた・円弧の矢印 | cut_14 | Fluent Emoji 3D＋PIL 自作の合成 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Bubbles/3D/bubbles_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Timer%20clock/3D/timer_clock_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | 加熱中は離席しない |
-| C-SE-01 | 効果音 | 炒める音 | cut_08、cut_09 | 共通効果音（映像組織が仕様を決める） | — | 自作 | 使う場所の指定のみ |
-| C-SE-02 | 効果音 | 煮える音 | cut_11、cut_14 | 共通効果音（映像組織が仕様を決める） | — | 自作 | 使う場所の指定のみ |
-| C-SE-04 | 効果音 | 注ぐ音 | cut_10（だし汁を注ぐ所） | 共通効果音（映像組織が仕様を決める） | — | 自作 | 使う場所の指定のみ |
+| NJ-30 | 絵 | 牛肉の2枚（生 #B5523B／火が通った後 #8A5A44）。cut_08 の色変化用 | cut_08 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 炎はコンロ内のみ。加熱中は離席しない |
+| NJ-31 | 絵 | ざる（水気切り）と鍋の中の具（炒め中。じゃがいも・玉ねぎ・にんじん、じゃがいものツヤ＝白60%ハイライト）。ズームイン用に大きめ | cut_09 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| NJ-32 | 絵 | しらたき入りの鍋（俯瞰）とだしのカップ（煮汁色 #C98A4B） | cut_10 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| NJ-33 | 絵 | アクの泡（薄茶）・おたま・小皿 | cut_11 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| NJ-34 | 絵 | 計量スプーンと調味料の小皿・ボトル4つ（絵に文字なし。種類・量は左上枠テロップ） | cut_12 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| NJ-35 | 絵 | 落としぶた（木の円盤・中央に小さな取っ手） | cut_13、cut_14 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| NJ-36 | 絵 | 煮汁の回る円弧の矢印 | cut_14 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | - |
+| C-BG-STOVE-45 | 絵 | コンロ背景（斜め45度） | cut_08、cut_09、cut_12、cut_13 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-BG-STOVE-TOP | 絵 | コンロ背景（俯瞰） | cut_10、cut_11、cut_14 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-POT | 絵 | 両手鍋（俯瞰と45度） | cut_08〜cut_14 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-HAND | 絵 | 菜箸を持つ手（cut_08・09）、つまみを回す手（cut_13） | cut_08、cut_09、cut_13 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-FIRE | 絵 | 火加減の炎アイコン（中・弱。左上の数値枠の右隣に置く） | cut_08、cut_13、cut_14 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-STEAM | 絵 | 湯気3本 | cut_11、cut_14 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 共用 |
+| C-SE-02 | 効果音 | 炒めるジュー | cut_08、cut_09 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 使う場所の指定のみ |
+| C-SE-05 | 効果音 | 早送り音 | cut_08（後半の早送り表現） | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 使う場所の指定のみ |
+| C-SE-06 | 効果音 | 注ぐ音 | cut_10（だしを注ぐ） | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 使う場所の指定のみ |
+| C-SE-03 | 効果音 | 煮るぐつぐつ | cut_11、cut_14 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 使う場所の指定のみ |
+| C-SE-04 | 効果音 | コツ表示のチャイム | cut_09、cut_14 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 使う場所の指定のみ |

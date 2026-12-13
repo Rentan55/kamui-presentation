@@ -1,3 +1,7 @@
-| NJ-60 | 絵（スライド） | じゃがいもを割った断面のスライド。クリーム色背景（#FFF8EC）に Emoji の Potato・Chopsticks・Steaming bowl を置き、PIL 自作の断面（割れ目・ほくほくの粒）と湯気を描き足す | cut_20 | Fluent Emoji（上記3点）＋PIL 自作 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Chopsticks/3D/chopsticks_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Steaming%20bowl/3D/steaming_bowl_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／断面・湯気は自作 | 写真は使わない |
-| C-ENDCARD | 絵（スライド） | エンディングカード（ロゴ上中央、シリーズ表記2行、他2本の料理名「基本のオムライス」「基本のカレー」を1行1品で下段）。3本共通 | cut_22 | 映像組織が仕様を決める共通素材 | — | 自作 | 下端にクレジット『Fluent Emoji © Microsoft Corporation (MIT License)』『Font: M PLUS Rounded 1c (SIL OFL 1.1)』（映像組織が組み込む） |
-| C-LOGO | 絵 | シリーズロゴ（C-ENDCARD 上中央に配置）。3本共通 | cut_22 | 映像組織が仕様を決める共通素材 | — | 自作 | ラフでは枠のみ |
+| NJ-60 | 絵 | 箸でじゃがいもを割った断面のイラスト（割れ目・ほくほくの粒、箸2本を含む）。C-PLATE の深皿・C-STEAM と組み合わせる | cut_20 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 絵の中に文字なし |
+| NJ-61 | 絵（文字画像） | エンドカードに重ねる料理名2行「基本のオムライス」「基本のカレー」（M PLUS Rounded 1c の文字画像） | cut_22 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | C-ENDCARD の下段の空き枠に重ねる |
+| C-PLATE | 絵 | 皿（平皿・深皿・カレー皿）。ここでは深皿を使用 | cut_20 | 共通素材（担当: オムライスチーム） | 自作 | 自作（本プロジェクト） | 横幅900–1100px |
+| C-STEAM | 絵 | 湯気3本 | cut_20 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | |
+| C-LOGO | 絵 | シリーズロゴ（鍋と時計（3分）の図案＋「3分でわかる 基本の料理」）。C-ENDCARD 上中央に配置 | cut_22 | 共通素材（担当: オムライスチーム） | 自作 | 自作（本プロジェクト） | ラフでは枠のみ |
+| C-ENDCARD | 絵 | エンドカード（ロゴ上中央、シリーズ表記2行、下段に料理名2行の空き枠）。3本共通 | cut_22 | 共通素材（担当: オムライスチーム） | 自作 | 自作（本プロジェクト） | 料理名は各チームが重ねる（肉じゃがは NJ-61） |
+| C-SE-04 | 効果音 | コツ表示のチャイム | cut_21 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 黄帯の表示ごとに鳴らす |

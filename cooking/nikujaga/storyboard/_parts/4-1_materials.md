@@ -1,3 +1,7 @@
-| NJ-01 | 絵 | 完成料理スライド。Steaming bowl の Emoji ＋ PIL の器・湯気。他区分（まとめ等）でも再利用 | cut_01、cut_02の冒頭 | Fluent Emoji ＋ PIL 自作（背景 #FFF8EC） | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Steaming%20bowl/3D/steaming_bowl_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | 実写は使わない |
-| NJ-02 | 絵 | 器と鍋を並べた引きのスライド。Pot of food と Steaming bowl の Emoji ＋ PIL の鍋・器 | cut_02 | Fluent Emoji ＋ PIL 自作（背景 #FFF8EC） | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Pot%20of%20food/3D/pot_of_food_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Steaming%20bowl/3D/steaming_bowl_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL部分は自作 | NJ-01 からのズームアウトは ffmpeg のクロスフェード |
-| C-BGM-NJ（共通BGM仕様の肉じゃが用アレンジ） | 曲 | Karplus-Strong のギター風メロディ＋ベース、温かく、180秒 | 全カット | Python 音源（numpy 合成、seed 2026） | — | 自作 | 素材づくり段階で作成 |
+| NJ-01 | 絵 | 完成した肉じゃがを深皿に盛ったイラスト（C-PLATE の深皿に NJ の具を盛る）。他区分でも再利用 | cut_01、cut_02 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 背景 #FFF8EC |
+| NJ-02 | 絵 | 器と鍋を並べた引きの構図（C-POT＋NJ-01） | cut_02 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | NJ-01 からのズームアウトは ffmpeg のクロスフェード |
+| C-PLATE | 絵 | 平皿・深皿・カレー皿（ここでは深皿を使用） | cut_01、cut_02 | 共通素材（担当: オムライスチーム） | 自作 | 自作（本プロジェクト） | NJ-01 の器 |
+| C-POT | 絵 | 両手鍋（俯瞰と45度。ここでは45度） | cut_02 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | |
+| C-STEAM | 絵 | 湯気3本 | cut_01、cut_02 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | ゆらす動きは編集で付ける |
+| C-TELOP | 部品 | テロップ帯と数値枠の部品（cut_02 の左上枠、cut_01 の中央タイトル） | cut_01、cut_02 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | |
+| C-BGM-NJ | 曲 | 共通BGM仕様 v1 の肉じゃが用アレンジ。Karplus-Strong のギター風メロディ＋ベース、温かく、180秒、全編一定音量（ダッキングなし） | 全カット | Python 音源（numpy 合成、seed 2026） | 自作 | 自作（本プロジェクト） | 素材づくり段階で作成 |

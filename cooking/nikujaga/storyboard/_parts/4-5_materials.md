@@ -1,6 +1,12 @@
-| NJ-40 | 絵 | 煮込み後の鍋のスライド。Emoji: Pot of food、Potato。PIL 自作: 鍋の円、落としぶた（円、取っ手つき）。cut_15 では落としぶたあり→外した状態の2枚を重ねて切替 | cut_15, cut_16 | Emoji＋PIL 自作 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Pot%20of%20food/3D/pot_of_food_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL 部分は自作 | クリーム背景 #FFF8EC |
-| NJ-41 | 絵 | 竹串（PIL 自作の細長い図形）とじゃがいもに刺す動きの素材。Emoji: Potato | cut_15 | Emoji＋PIL 自作 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL 部分は自作 | 竹串は移動して刺さる動きで見せる |
-| NJ-42 | 絵 | 時短表現のアイコン。Emoji: Hourglass not done、Fast-forward button、Timer clock | cut_15, cut_17 | Emoji（拡大縮小・回転・点滅は編集） | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Hourglass%20not%20done/3D/hourglass_not_done_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Fast-forward%20button/3D/fast-forward_button_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Timer%20clock/3D/timer_clock_3d.png | MIT（Fluent Emoji © Microsoft Corporation） | 画面右側に置き、等速に戻る所で消す |
-| NJ-43 | 絵 | 煮汁を回しかけるスライド。Emoji: Pot of food、Potato、Fire。PIL 自作: おたま、ふたなしの鍋 | cut_16 | Emoji＋PIL 自作 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Pot%20of%20food/3D/pot_of_food_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Potato/3D/potato_3d.png<br>https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Fire/3D/fire_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL 部分は自作 | 火は中火の大きさで置く |
-| NJ-44 | 絵 | 火を止めたコンロのスライド。PIL 自作: 火が消えたバーナー（×）、つまみOFF、コンロ天板。Emoji: Pot of food | cut_17 | Emoji＋PIL 自作 | https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Pot%20of%20food/3D/pot_of_food_3d.png | MIT（Fluent Emoji © Microsoft Corporation）／PIL 部分は自作 | Fire は置かない（消えた表現） |
-| C-SE-03 | 効果音 | 早送り音（巻き上げ風スイープの音） | cut_15（前半）, cut_17 | 共通素材（映像組織が仕様を決める） | — | 自作 | 使う場所のみ記載 |
+| C-BG-STOVE-TOP | 絵 | コンロ背景（俯瞰） | cut_15, cut_17 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | クリーム背景 #FFF8EC |
+| C-BG-STOVE-45 | 絵 | コンロ背景（斜め45度） | cut_16 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | — |
+| C-POT | 絵 | 両手鍋（俯瞰と45度） | cut_15, cut_16, cut_17 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 鍋 #9AA5B1、横幅900–1100px |
+| C-FIRE | 絵 | 火加減アイコン（中）。左上の数値枠の文字の右隣に置く | cut_16 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | cut_17 は火を止めた状態でアイコンなし |
+| C-STEAM | 絵 | 湯気3本 | cut_16, cut_17 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | cut_17 は火を止めた後の薄い湯気 |
+| C-HAND | 絵 | つまみを回す手（猫の手・持ち手を握る手と同じ共通素材の手） | cut_17 | 共通素材（担当: 肉じゃがチーム） | 自作 | 自作（本プロジェクト） | 手 #F5CBA7 |
+| C-SE-04 | 効果音 | コツ表示のチャイム | cut_17 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | コツ帯の表示に合わせる |
+| C-SE-05 | 効果音 | 早送り音 | cut_15（前半）, cut_17 | 共通素材（担当: カレーチーム） | 自作 | 自作（本プロジェクト） | 早送りの映像表現に付ける |
+| NJ-40 | 絵 | 煮上がった鍋の中身（じゃがいも・にんじん・牛肉・しらたき・煮汁）。落としぶたあり／なしの2種 | cut_15, cut_16, cut_17 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | cut_15 は落としぶたあり→なしを切替。牛肉は火が通った色 #8A5A44 |
+| NJ-41 | 絵 | 竹串（細長い図形）とじゃがいもに刺す動きの素材 | cut_15 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 移動して刺さる動きで見せる |
+| NJ-42 | 絵 | おたまと回しかける煮汁 | cut_16 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 煮汁 #C98A4B |
+| NJ-43 | 絵 | 早送りを示す時計の針アイコン（文字なしの図形、回転で表現） | cut_15, cut_17 | PIL 自作（描き方ルール v1） | 自作 | 自作（本プロジェクト） | 画面右下に置き、等速に戻る所で消す |
