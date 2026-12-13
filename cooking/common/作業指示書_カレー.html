@@ -1,7 +1,6 @@
 <title>作業指示書 カレー</title>
 <meta name="claude:search" content="映像組織がカレーチームに出す3分料理動画の作業指示書。目的と制約、体制、工程の表、確定仕様、禁止事項、報告のしかたを1枚にまとめた文書ページ。白地に黒の文字と1色のアクセントで、表と見出しで読みやすく整理している。">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
 <style>
 :root{
   color-scheme: light dark;
@@ -17,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{
   margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.7 "M PLUS Rounded 1c",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
+  font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
   padding:32px max(5vw,16px,env(safe-area-inset-right,0px)) 56px max(5vw,16px,env(safe-area-inset-left,0px));
 }
 main{max-width:960px;margin:0 auto}
@@ -51,7 +50,7 @@ code{font-size:.92em;color:var(--accent)}
 
 <main>
 <h1>作業指示書 カレー（映像組織 → カレーチーム）</h1>
-<p class="meta">版 v1 ／ 2026-12-13 ／ 発行: 映像組織 ／ 宛先: カレーチーム（パイロット。型が固まったら肉じゃが・オムライスにも同じ型で使う）</p>
+<p class="meta">版 v1.1 ／ 2026-12-13 ／ 発行: 映像組織 ／ 宛先: カレーチーム（パイロット。型が固まったら肉じゃが・オムライスにも同じ型で使う）</p>
 
 <h2>1. ユーザーの作業指示書（最上位の基準・原文のまま）</h2>
 <ul class="base">
@@ -99,17 +98,17 @@ code{font-size:.92em;color:var(--accent)}
   <li>画面 16:9（1920×1080）、30fps。分量は2人分。尺は3分前後（180秒を基準、±5秒）。</li>
   <li>7区分: オープニング10秒／材料20秒／下ごしらえ30秒／調理70秒／時短カット15秒／盛り付け15秒／まとめ20秒（まとめの内訳は4秒／8秒／8秒）。</li>
   <li>音声ナレーションはなし。台本のナレーション文は字幕として表示する。音は自作の BGM（全編一定、RMS −20dBFS 前後）と効果音だけ。</li>
-  <li>2段レイアウト: 字幕は最下段（y 900–1026、Medium 52px）、テロップ（通常・コツ・注意）はその上の段（y 770–880、Bold 64px）、数値は左上の枠（x 96–656・y 54–194）。絵の主役は y 750 より上。</li>
+  <li>2段レイアウト: 字幕は最下段（y 900–1026、52px）、テロップ（通常・コツ・注意）はその上の段（y 770–880、64px）、数値は左上の枠（x 96–656・y 54–194）。絵の主役は y 750 より上。</li>
   <li>字幕: 1枚の表示時間は「字数÷4秒」以上かつ最低2秒、1行15字・最大2行、文末の「。」は表示しない、0:00–0:04 は出さない。</li>
   <li>絵・曲・効果音はすべてプログラム（Python の PIL・numpy、ffmpeg）で自作。絵は「絵の描き方ルール v1」（フラット、線 #4A2C1A、決まった配色、背景 #FFF8EC）に従う。BGM は共通BGM仕様 v1（100BPM・ハ長調・75小節、共通モチーフ、カレーはギター風＋シェイカーとキック）。</li>
   <li>初めて作る人向け: 専門用語は字幕かテロップで一言説明する（共通の「用語の説明」を使う。例: 中火＝炎の先が鍋底に届く／アク＝浮いてくる灰色の泡）。火加減は炎の大きさのアイコン（弱・中・強）を左上の枠に必ず添える。手順を飛ばさない。</li>
-  <li>フォントは M PLUS Rounded 1c（OFL、GitHub google/fonts から取得）だけ取得してよい。</li>
-  <li>詳しい規約は cooking/common/映像組織_共通規約.md（v1.4）を参照。</li>
+  <li>フォントは環境に入っている IPAゴシック（ipag.ttf）だけを使う。外部からの取得はゼロ。</li>
+  <li>詳しい規約は cooking/common/映像組織_共通規約.md（v1.5）を参照。</li>
 </ul>
 
 <h2>5. 禁止事項</h2>
 <ul>
-  <li>外部の画像・音源・素材を使うこと（フォント M PLUS Rounded 1c を除く）</li>
+  <li>外部の画像・音源・フォント・素材を取得して使うこと</li>
   <li>有料の生成（AI の画像・音楽・音声・動画）や外部 API を使うこと</li>
   <li>push・PR・ブランチ削除・強制操作（ローカルコミットまで）</li>
   <li>ユーザーが絵コンテに OK を出す前に、素材（本番の絵・BGM・効果音・字幕の焼き込み・共通素材）に着手すること</li>
