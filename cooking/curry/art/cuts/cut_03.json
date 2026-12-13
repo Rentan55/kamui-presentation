@@ -1,0 +1,22 @@
+{
+  "cut": "cut_03",
+  "start": 10,
+  "end": 15,
+  "keyframes": [
+    {
+      "file": "cut_03_1.png",
+      "from": 10,
+      "to": 15
+    }
+  ],
+  "transition": "crossfade",
+  "crossfade_sec": 0.5,
+  "zoom": [
+    1.0,
+    1.05
+  ],
+  "zoom_center": [
+    960,
+    450
+  ]
+}
