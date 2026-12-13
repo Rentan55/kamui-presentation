@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みなと食堂ニュース 2026-12-13</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1f1d1a;
+    --muted: #6b655c;
+    --accent: #b5562b;
+    --line: #e4dfd5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171614;
+      --card: #221f1c;
+      --text: #f2efe9;
+      --muted: #a9a297;
+      --accent: #e08a5c;
+      --line: #3a3530;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171614;
+    --card: #221f1c;
+    --text: #f2efe9;
+    --muted: #a9a297;
+    --accent: #e08a5c;
+    --line: #3a3530;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.7;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+  }
+  .lead {
+    color: var(--muted);
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .item h2 {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    color: var(--accent);
+  }
+  .item ul {
+    margin: 0 0 12px;
+    padding-left: 1.2em;
+  }
+  .player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .player video {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .pending {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f2efe9;
+    background: #3a3530;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  .source {
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+  }
+  .credit {
+    margin: 8px 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  a { color: var(--accent); }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.3rem; }
+    .item h2 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>みなと食堂ニュース 2026-12-13</h1>
+  <p class="lead">映像組織が作った短い動画を、この1ページでまとめて見られます。</p>
+  <p class="credit">校閲前の確認版・一部仮画面。ナレーションは読み上げ（機械的な声）です。公開前に人のOKが必要です。</p>
+
+  <!-- 動画ごとのブロック。完成したら pending を外し、video を有効にする -->
+  <section class="item" id="theme-03">
+    <h2>AIに頼んで1発で作ってみた</h2>
+    <ul>
+      <li>要件の画像1枚だけで、約2分で HTML 1枚の ToDo アプリ（today-todo.html）ができた。再読み込みしても残り、削除ボタンも改善した。</li>
+      <li>バズった動画の評価から、既存プレゼンの17枚目に論文風の「Field Note」スライドを追加し、公開（マージ）まで進めた。</li>
+      <li>どちらも「AI の“確認しました”を鵜呑みにしない」が共通の学びだった。</li>
+    </ul>
+    <div class="player">
+      <video controls preload="metadata" poster="theme-03.jpg">
+        <source src="theme-03.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="ja" label="日本語" src="theme-03.vtt" default>
+      </video>
+    </div>
+    <p class="credit">ナレーション：HTS voice Mei: Nagoya Institute of Technology / MMDAgent Project Team (CC BY 3.0)</p>
+    <p class="source">元記事：<a href="../theme-03-one-shot.md">AIに頼んで1発で作ってみた</a></p>
+  </section>
+
+  <section class="item" id="theme-01">
+    <h2>AIツールが増えすぎた問題をどう束ねるか</h2>
+    <ul>
+      <li>AI CLI やアプリが増え、1か所でまとめて操作したいという相談から、T3 Code・Orca・Mira・pi CLI を調べた。</li>
+      <li>結論は「アプリ単位ではなくエージェント単位で束ねる」。Anthropic の線引きはツール名ではなく「つなぎ方」だった。</li>
+      <li>pi CLI なら設定を変えずに約3秒で GLM-5.4 と会話できた。ただし実機での全体検証はまだ。</li>
+    </ul>
+    <div class="player">
+      <div class="pending">制作中</div>
+    </div>
+    <p class="source">元記事：<a href="../theme-01-ai-tools.md">AIツールが増えすぎた問題をどう束ねるか</a></p>
+  </section>
+
+  <section class="item" id="theme-02">
+    <h2>音楽×AIの最前線を追う</h2>
+    <ul>
+      <li>カッティング専門の「ニューラル・ギタリスト」構想：音声生成のリアルさと、バッキングに必要な正確な操作性を組み合わせる仮説を立てた。</li>
+      <li>論文 GroovaScore（10,532曲、6軸の人手採点）は、AI 生成の歌ものでモデル採点と人の評価の相関 0.86を達成した。</li>
+      <li>Theta は「重み空間」を扱う面白い研究だが、絶賛は言い過ぎ。第三者の再現待ち。</li>
+    </ul>
+    <div class="player">
+      <div class="pending">制作中</div>
+    </div>
+    <p class="source">元記事：<a href="../theme-02-music-ai.md">音楽×AIの最前線を追う</a></p>
+  </section>
+</main>
+</body>
+</html>
