@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Claude Fable 5.2 と Opus 5.5 の違い(60秒・16:9)</title>
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { width: 1920px; height: 1080px; overflow: hidden; }
+  svg { display: block; font-family: "IPAPGothic", "IPAGothic", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ===== 共通 =====
+const INK = '#2b2a28', SUB = '#6d6a63', PAPER = '#f6f2ea', DARK = '#24212c';
+const FAB = '#6a4c9c', FAB_L = '#c9b3ef', OPU = '#d4733a', OPU_L = '#f3b58c', GOLD = '#e7c86a';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ep = (t, a, b) => ease(prog(t, a, b));
+
+// 写真の方をモデルにした人物(短髪・眼鏡・紺ジャケット・白シャツ)。頭の中心が原点
+function person({ mood = 'puzzled', look = 0, hand = false, desk = true } = {}) {
+  const mouth = mood === 'smile' ? 'M-16 24 q16 14 32 0' : 'M-14 28 q14 -5 28 0';
+  return `<g transform="translate(-170 -300)" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 470 q0 -100 74 -112 q74 12 74 112 z" fill="#2f3442"/>
+    <path d="M150 360 l20 46 l20 -46" fill="#fff"/>
+    <path d="M156 360 l14 30 l14 -30" fill="#8a9488" stroke="none"/>
+    <circle cx="170" cy="300" r="52" fill="#f6eadf"/>
+    <path d="M119 292 q-2 -56 51 -60 q53 4 51 60 q-8 -30 -51 -34 q-43 4 -51 34 z" fill="#7d7a76"/>
+    <rect x="138" y="284" width="28" height="18" rx="6" fill="none" stroke-width="3"/>
+    <rect x="174" y="284" width="28" height="18" rx="6" fill="none" stroke-width="3"/>
+    <path d="M166 291 h8 M138 290 l-18 -4 M202 290 l18 -4" stroke-width="3" fill="none"/>
+    <path d="M${146 + look} 294 h12 M${182 + look} 294 h12" stroke-width="2"/>
+    <path d="${mouth}" transform="translate(170 300)" fill="none"/>
+    ${hand ? `<path d="M232 450 L216 366" stroke="#2f3442" stroke-width="20"/><ellipse cx="212" cy="344" rx="13" ry="19" fill="#f6eadf"/>` : ''}
+    ${desk ? `<path d="M20 470 h300" fill="none"/><path d="M110 470 l14 -60 h92 l14 60" fill="#fff"/>` : ''}
+  </g>`;
+}
+
+function chip(x, y, w, h, label, color, bg, size = 40, alpha = 1, scale = 1) {
+  return `<g opacity="${alpha}" transform="translate(${x + w / 2} ${y + h / 2}) scale(${scale}) translate(${-w / 2} ${-h / 2})">
+    <rect width="${w}" height="${h}" rx="16" fill="${bg}" stroke="${color}" stroke-width="3"/>
+    <text x="${w / 2}" y="${h / 2 + size * .36}" font-size="${size}" text-anchor="middle" fill="${color}">${label}</text></g>`;
+}
+
+function gear(r, rot, fill, stroke) {
+  const teeth = [];
+  for (let i = 0; i < 8; i++) teeth.push(`<rect x="-9" y="-62" width="18" height="18" rx="2" transform="rotate(${i * 45})"/>`);
+  return `<g transform="rotate(${rot}) scale(${r / 46})" stroke="${stroke}" stroke-width="2.5">
+    <g fill="${fill}">${teeth.join('')}</g>
+    <circle r="46" fill="${fill}"/><circle r="16" fill="${DARK}"/></g>`;
+}
+
+function tower(fill, stroke) {
+  return `<g stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M110 60 L150 150 L150 500 L70 500 L70 150 Z" fill="${fill}"/>
+    <path d="M110 60 L110 500 M70 150 L150 150" stroke-width="1.5" fill="none"/></g>`;
+}
+
+function sparkle(x, y, s, a) {
+  return `<path transform="translate(${x} ${y}) scale(${s})" opacity="${a}" d="M0 -14 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="${GOLD}"/>`;
+}
+
+// ===== 場面 =====
+const SCENES = [
+  { a: 0, b: 8, tag: '01 つかみ', dark: false, draw: s1 },
+  { a: 8, b: 20, tag: '02 位置づけ', dark: true, draw: s2 },
+  { a: 20, b: 34, tag: '03 価格と速さ', dark: false, draw: s3 },
+  { a: 34, b: 46, tag: '04 共通点', dark: true, draw: s4 },
+  { a: 46, b: 60, tag: '05 使い分け', dark: false, draw: s5 },
+];
+
+function s1(t) {
+  const zoom = 1 + 0.1 * ep(t, 6, 8);
+  const look = t < 1.5 ? 0 : Math.round(Math.sin((t - 1.5) * 2.2) * 5);
+  const lA = out(prog(t, 0.4, 1.0)), rA = out(prog(t, 0.8, 1.4));
+  const q = back(prog(t, 1.6, 2.1));
+  const txt = out(prog(t, 2.6, 3.2));
+  const dash = out(prog(t, 1.2, 1.8));
+  return `<rect width="1920" height="1080" fill="#faf8f3"/>
+  <g transform="translate(960 540) scale(${zoom}) translate(-960 -540)">
+    <text x="960" y="170" font-size="84" font-weight="bold" text-anchor="middle" fill="${INK}" opacity="${txt}">どっちを使う?</text>
+    ${chip(330, 380, 330, 110, 'Fable 5.2', FAB, '#ede6f6', 52, lA, 0.8 + 0.2 * lA)}
+    ${chip(1260, 380, 330, 110, 'Opus 5.5', OPU, '#fbe9dd', 52, rA, 0.8 + 0.2 * rA)}
+    <path d="M820 420 Q 740 430 680 435" stroke="${SUB}" stroke-width="4" stroke-dasharray="10 12" fill="none" opacity="${dash}"/>
+    <path d="M1100 420 Q 1180 430 1240 435" stroke="${SUB}" stroke-width="4" stroke-dasharray="10 12" fill="none" opacity="${dash}"/>
+    <text x="960" y="335" font-size="130" font-weight="bold" text-anchor="middle" fill="${INK}" transform="translate(960 300) scale(${q}) translate(-960 -300)">?</text>
+    <g transform="translate(960 530) scale(1.95)">${person({ mood: 'puzzled', look, hand: true })}</g>
+  </g>`;
+}
+
+function s2(t) {
+  const g = prog(t, 8.3, 11.0), grow = ease(g);
+  const pan = 90 * (1 - ep(t, 8.3, 12.5));
+  const sp = prog(t, 10.8, 11.4);
+  const gearIn = back(prog(t, 13.6, 14.4));
+  const rot = (t - 13.6) * 70;
+  const fLab = out(prog(t, 11.2, 11.8)), oLab = out(prog(t, 14.6, 15.2));
+  const head = out(prog(t, 17, 17.6));
+  const H = 440 * 1.45;
+  return `<rect width="1920" height="1080" fill="${DARK}"/>
+  <text x="960" y="110" font-size="44" text-anchor="middle" fill="#bdb8c7" opacity="${head}">高さ = 賢さ / 回転 = 機敏さ</text>
+  <g transform="translate(0 ${pan})">
+    <ellipse cx="960" cy="905" rx="720" ry="62" fill="none" stroke="#5a5566" stroke-width="3"/>
+    <clipPath id="grow"><rect x="0" y="${905 - H * grow}" width="1920" height="${H * grow + 10}"/></clipPath>
+    <g clip-path="url(#grow)"><g transform="translate(${800 - 110 * 1.45} ${905 - 500 * 1.45}) scale(1.45)">${tower('#4b3577', FAB_L)}</g></g>
+    ${sparkle(800, 905 - 500 * 1.45 + 60 * 1.45 - 50, 1.8 + 0.25 * Math.sin(t * 6), sp)}
+    <g transform="translate(1210 720) scale(${gearIn})">${gear(120, rot, '#a45526', OPU_L)}</g>
+  </g>
+  <g opacity="${fLab}">
+    <text x="520" y="470" font-size="56" font-weight="bold" text-anchor="end" fill="${FAB_L}">Fable 5.2</text>
+    <text x="520" y="530" font-size="32" text-anchor="end" fill="#d9cfee">最も賢い</text>
+    <text x="520" y="575" font-size="32" text-anchor="end" fill="#d9cfee">難問・長時間の作業</text>
+  </g>
+  <g opacity="${oLab}">
+    <text x="1400" y="640" font-size="56" font-weight="bold" fill="${OPU_L}">Opus 5.5</text>
+    <text x="1400" y="700" font-size="32" fill="#f5d6c1">標準の主力</text>
+    <text x="1400" y="745" font-size="32" fill="#f5d6c1">毎日の仕事</text>
+  </g>`;
+}
+
+function s3(t) {
+  const k = 22, X = 430;
+  const bar = (y, v, col, p, inside) => {
+    const w = v * k * out(p);
+    const lab = inside
+      ? `<text x="${X + w - 16}" y="${y + 46}" font-size="38" text-anchor="end" fill="#fff" opacity="${prog(p, .7, 1)}">$${v}</text>`
+      : `<text x="${X + w + 18}" y="${y + 46}" font-size="38" fill="${col}" opacity="${prog(p, .7, 1)}">$${v}</text>`;
+    return `<rect x="${X}" y="${y}" width="${w}" height="64" fill="${col}"/>${lab}`;
+  };
+  const head = out(prog(t, 20.1, 20.6));
+  const b1 = prog(t, 20.6, 21.3), b2 = prog(t, 21.1, 21.8), b3 = prog(t, 22.2, 23.0), b4 = prog(t, 22.7, 23.5);
+  const half = back(prog(t, 24.0, 24.6));
+  const fast = back(prog(t, 29.0, 29.7));
+  const bolt = 0.6 + 0.4 * Math.abs(Math.sin((t - 29) * 5));
+  return `<rect width="1920" height="1080" fill="#ffffff"/>
+  <g opacity="${head}">
+    <text x="200" y="150" font-size="60" font-weight="bold" fill="${INK}">API料金</text>
+    <text x="200" y="200" font-size="30" fill="${SUB}">100万トークンあたり</text>
+    <rect x="1240" y="112" width="30" height="30" fill="${FAB}"/><text x="1284" y="138" font-size="32" fill="${INK}">Fable 5.2</text>
+    <rect x="1490" y="112" width="30" height="30" fill="${OPU}"/><text x="1534" y="138" font-size="32" fill="${INK}">Opus 5.5</text>
+    <text x="330" y="316" font-size="38" text-anchor="end" fill="${INK}">入力</text>
+    <text x="330" y="566" font-size="38" text-anchor="end" fill="${INK}">出力</text>
+  </g>
+  ${bar(250, 8, FAB, b1, false)}${bar(326, 4, OPU, b2, false)}
+  ${bar(500, 40, FAB, b3, true)}${bar(576, 20, OPU, b4, false)}
+  <g transform="translate(1520 470) scale(${half})">
+    <rect x="-180" y="-52" width="360" height="104" rx="52" fill="#fbe9dd" stroke="${OPU}" stroke-width="4"/>
+    <text y="18" font-size="50" font-weight="bold" text-anchor="middle" fill="${OPU}">Opus = 半額</text>
+  </g>
+  <g transform="translate(830 760) scale(${fast}) translate(-400 -60)">
+    <rect width="800" height="120" rx="22" fill="#fff7f1" stroke="${OPU}" stroke-width="5"/>
+    <path transform="translate(70 22)" opacity="${bolt}" d="M18 0 l-26 44 h22 l-10 40 l36 -54 h-22 l14 -30 z" fill="${OPU}"/>
+    <text x="150" y="56" font-size="42" font-weight="bold" fill="${OPU}">高速モード</text>
+    <text x="150" y="100" font-size="34" fill="${INK}">最大 約2.5倍の速さ(Opus)</text>
+  </g>
+  <text x="200" y="890" font-size="26" fill="${SUB}" opacity="${head}">※API従量料金。Claudeアプリの月額プランとは別です</text>`;
+}
+
+function s4(t) {
+  const N = 10, bh = 42, base = 860, cxL = 760, cxR = 1160;
+  const offs = [0, 8, -10, 4, -6, 10, -12, 6, -4, 2];
+  const wid = [250, 236, 256, 244, 252, 240, 258, 246, 254, 240];
+  let books = '';
+  const absorb = ep(t, 43.2, 45.6);
+  for (let i = 0; i < N; i++) {
+    const p = out(prog(t, 34.4 + i * 0.5, 34.4 + i * 0.5 + 0.45));
+    if (p <= 0) continue;
+    const y = base - (i + 1) * bh - (1 - p) * 300;
+    const fade = 1 - absorb * 0.65;
+    books += `<rect x="${cxL - wid[i] / 2 + offs[i]}" y="${y}" width="${wid[i]}" height="${bh - 2}" rx="4" fill="#4b3577" stroke="${FAB_L}" stroke-width="2.5" opacity="${p * fade}"/>`;
+    books += `<rect x="${cxR - wid[(i + 3) % N] / 2 - offs[i]}" y="${y}" width="${wid[(i + 3) % N]}" height="${bh - 2}" rx="4" fill="#a45526" stroke="${OPU_L}" stroke-width="2.5" opacity="${p * fade}"/>`;
+  }
+  const top = base - N * bh;
+  const eq = ep(t, 39.6, 40.4);
+  const txt = out(prog(t, 40.0, 40.6));
+  let parts = '';
+  if (t > 42.8) {
+    for (let i = 0; i < 46; i++) {
+      const side = i % 2 ? 1 : -1;
+      const sx = (side < 0 ? cxL : cxR) + ((i * 37) % 200 - 100);
+      const sy = top + (i * 53) % 380;
+      const tx = side < 0 ? 470 : 1460, ty = 300;
+      const q = ease(prog(t, 42.8 + (i % 9) * 0.12, 45.0 + (i % 9) * 0.1));
+      const x = sx + (tx - sx) * q, y = sy + (ty - sy) * q;
+      parts += `<circle cx="${x}" cy="${y}" r="${4 + (i % 3) * 2}" fill="${GOLD}" opacity="${(1 - q * 0.6) * (q > 0 ? 1 : 0)}"/>`;
+    }
+  }
+  const glowT = 0.25 + 0.6 * absorb;
+  return `<rect width="1920" height="1080" fill="${DARK}"/>
+  <g opacity="${glowT}"><g transform="translate(${470 - 110 * 0.9} ${470 - 500 * 0.9 + 80}) scale(0.9)">${tower('#3a2d55', '#3a2d55')}</g></g>
+  <g opacity="${glowT}" transform="translate(1460 330)">${gear(80, t * 20, '#5c3720', '#5c3720')}</g>
+  <text x="960" y="150" font-size="72" font-weight="bold" text-anchor="middle" fill="#fff" opacity="${txt}">どちらも 約100万トークン</text>
+  <text x="960" y="215" font-size="38" text-anchor="middle" fill="#cfcad8" opacity="${txt}">長い資料を丸ごと読める</text>
+  ${books}
+  <path d="M${960 - 360 * eq} ${top - 14} H${960 + 360 * eq}" stroke="${GOLD}" stroke-width="5" stroke-dasharray="16 12"/>
+  <text x="960" y="${top - 30}" font-size="70" font-weight="bold" text-anchor="middle" fill="${GOLD}" opacity="${eq}">=</text>
+  ${parts}`;
+}
+
+function s5(t) {
+  const lHead = out(prog(t, 46.2, 46.8)), rHead = out(prog(t, 51.0, 51.6));
+  const focusR = ep(t, 50.8, 51.6) * (1 - ep(t, 56.6, 57.2));
+  const focusL = 1 - focusR;
+  // left: quick work
+  let lines = '';
+  const lw = [300, 220, 260, 180, 240];
+  for (let i = 0; i < 5; i++) {
+    const p = out(prog(t, 46.8 + i * 0.6, 46.8 + i * 0.6 + 0.4));
+    lines += `<path d="M560 ${470 + i * 52} h${lw[i] * p}" stroke="${OPU}" stroke-width="10" stroke-linecap="round"/>`;
+  }
+  const spark = (t > 47 && t < 51) ? 0.5 + 0.5 * Math.sin(t * 14) : 0;
+  // right: clock
+  const sp = prog(t, 51.4, 55.4);
+  const minute = sp * 360 * 5, hour = sp * 360 * 5 / 12;
+  const steam = (t > 51.4) ? 0.4 + 0.4 * Math.sin(t * 4) : 0;
+  const docA = out(prog(t, 54.6, 55.2)), check = ep(t, 55.2, 55.8);
+  // end card
+  const end = back(prog(t, 57.0, 57.6)), fade = 1 - prog(t, 59.2, 60);
+  const dim = ep(t, 56.9, 57.4);
+  return `<g opacity="${fade}">
+  <rect width="960" height="1080" fill="#fdf1e8"/><rect x="960" width="960" height="1080" fill="#f1ecf8"/>
+  <g opacity="${0.35 + 0.65 * focusL}">
+    <text x="480" y="150" font-size="50" font-weight="bold" text-anchor="middle" fill="${OPU}" opacity="${lHead}">毎日・速さ・コスト</text>
+    <text x="480" y="225" font-size="64" font-weight="bold" text-anchor="middle" fill="${OPU}" opacity="${lHead}">→ Opus 5.5</text>
+    <g transform="translate(290 560) scale(1.75)">${person({ mood: 'smile', desk: false })}</g>
+    <path d="M500 800 l30 -380 h360 l-20 380 z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    ${lines}
+    <g stroke="${OPU}" stroke-width="7" stroke-linecap="round" opacity="${spark}"><path d="M880 360 l26 -26 M905 395 l36 -8 M860 340 l-4 -34"/></g>
+  </g>
+  <g opacity="${0.35 + 0.65 * Math.max(focusR, dim)}">
+    <text x="1440" y="150" font-size="50" font-weight="bold" text-anchor="middle" fill="${FAB}" opacity="${rHead}">難問・長時間の作業</text>
+    <text x="1440" y="225" font-size="64" font-weight="bold" text-anchor="middle" fill="${FAB}" opacity="${rHead}">→ Fable 5.2</text>
+    <g transform="translate(1180 560)" stroke="${INK}" stroke-width="5" stroke-linecap="round">
+      <circle r="150" fill="#fff"/>
+      <path d="M0 0 V-110" transform="rotate(${minute})"/>
+      <path d="M0 0 V-70" stroke-width="8" transform="rotate(${hour})"/>
+      <circle r="8" fill="${INK}"/>
+    </g>
+    <text x="1180" y="770" font-size="30" text-anchor="middle" fill="${FAB}" opacity="${rHead}">じっくり数分考えることも</text>
+    <g transform="translate(1420 520)" stroke="${INK}" stroke-width="4" stroke-linejoin="round" fill="none">
+      <path d="M0 0 h70 v70 q0 24 -24 24 h-22 q-24 0 -24 -24 z" fill="#fff"/>
+      <path d="M70 20 q26 0 26 22 q0 22 -26 22"/>
+      <path d="M20 -16 q-8 -18 4 -32 M46 -16 q-8 -18 4 -32" stroke="${SUB}" opacity="${steam}"/>
+    </g>
+    <g transform="translate(1610 440)" opacity="${docA}" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round">
+      <rect width="170" height="220" rx="8" fill="#fff"/>
+      <path d="M30 50 h110 M30 90 h110 M30 130 h70"/>
+      <path d="M55 175 l22 22 l44 -50" stroke="${FAB}" stroke-width="9" stroke-dasharray="120" stroke-dashoffset="${120 * (1 - check)}"/>
+    </g>
+    <text x="1695" y="700" font-size="30" text-anchor="middle" fill="${FAB}" opacity="${check}">完成</text>
+  </g>
+  <rect width="1920" height="1080" fill="#faf8f3" opacity="${dim * 0.88}"/>
+  <g transform="translate(960 470) scale(${end})">
+    <text y="0" font-size="120" font-weight="bold" text-anchor="middle" fill="${INK}">目的で選ぼう</text>
+  </g>
+  ${chip(560, 600, 360, 110, 'Opus 5.5', OPU, '#fbe9dd', 52, out(prog(t, 57.4, 57.9)))}
+  ${chip(1000, 600, 360, 110, 'Fable 5.2', FAB, '#ede6f6', 52, out(prog(t, 57.6, 58.1)))}
+  </g>`;
+}
+
+// ===== 字幕(ナレーション) =====
+const SUBS = [
+  [0.3, 7.8, 'Claudeの上位モデル、Fable 5.2とOpus 5.5。|結局、どっちを使えばいいの?'],
+  [8.2, 13.8, 'Fable 5.2は、Claudeで一番賢いモデル。|難しい推論や、長時間の自動作業が得意です。'],
+  [14.0, 19.8, 'Opus 5.5は、毎日の仕事を任せられる、|標準の主力モデルです。'],
+  [20.2, 26.8, '料金は、Opusが半分。API料金で比べると、|Fableの入力8ドルに対して、Opusは4ドル。'],
+  [27.0, 33.8, 'さらにOpusには、|約2.5倍速くなる高速モードもあります。'],
+  [34.2, 39.8, '共通点もあります。|どちらも約100万トークン、'],
+  [40.0, 45.8, '長い資料を何冊分も、|一度に読み込めます。'],
+  [46.2, 50.8, '普段使い、速さ、コスト重視なら、Opus 5.5。'],
+  [51.0, 56.8, '難しい問題や、時間をかけた自律作業なら、Fable 5.2。|じっくり数分考えることもあります。'],
+  [57.0, 59.4, '目的に合わせて選びましょう。'],
+];
+function subtitle(t) {
+  const s = SUBS.find(([a, b]) => t >= a && t < b);
+  if (!s) return '';
+  const a = Math.min(prog(t, s[0], s[0] + 0.2), 1 - prog(t, s[1] - 0.2, s[1]));
+  const lines = s[2].split('|');
+  const y0 = 1040 - lines.length * 52;
+  return `<g opacity="${a}">
+    <rect x="260" y="${y0 - 20}" width="1400" height="${lines.length * 52 + 26}" rx="14" fill="#000" opacity="0.62"/>
+    ${lines.map((l, i) => `<text x="960" y="${y0 + 26 + i * 52}" font-size="40" text-anchor="middle" fill="#fff">${l}</text>`).join('')}
+  </g>`;
+}
+
+function render(t) {
+  let body = '';
+  const F = 0.3;
+  for (const sc of SCENES) {
+    if (t < sc.a - F || t > sc.b + F) continue;
+    let a = 1;
+    if (sc.a > 0 && t < sc.a + F) a = prog(t, sc.a - F, sc.a + F);
+    if (sc.b < 60 && t > sc.b - F) a = Math.min(a, 1 - prog(t, sc.b - F, sc.b + F));
+    body += `<g opacity="${a}">${sc.draw(t)}
+      <text x="40" y="58" font-size="26" fill="${sc.dark ? '#8f8a9b' : SUB}">${sc.tag}</text></g>`;
+  }
+  document.getElementById('stage').innerHTML =
+    `<svg width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="${PAPER}"/>${body}${subtitle(t)}</svg>`;
+}
+window.render = render;
+const q = new URLSearchParams(location.search).get('t');
+if (q !== null) render(+q);
+else { // ブラウザで開いたときはそのまま再生
+  const t0 = performance.now();
+  (function loop() { const t = (performance.now() - t0) / 1000; render(t % 60); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
