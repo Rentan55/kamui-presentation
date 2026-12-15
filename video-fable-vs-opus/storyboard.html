@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>絵コンテ|Claude Fable 5.2 と Opus 5.5 の違い(60秒)</title>
+<style>
+  :root {
+    --ink: #2b2a28;
+    --sub: #6d6a63;
+    --paper: #f6f2ea;
+    --line: #cfc8ba;
+    --fable: #6a4c9c;
+    --opus: #d4733a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px; height: 1100px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IPAPGothic", "IPAGothic", sans-serif;
+    padding: 44px 56px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 26px;
+  }
+  h1 { font-size: 38px; letter-spacing: .02em; }
+  h1 .vs { color: var(--sub); font-size: 28px; margin: 0 10px; }
+  h1 .f { color: var(--fable); }
+  h1 .o { color: var(--opus); }
+  .meta { font-size: 18px; color: var(--sub); text-align: right; line-height: 1.6; }
+  .row { display: flex; gap: 26px; }
+  .panel { width: 339px; display: flex; flex-direction: column; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .num { font-size: 26px; font-weight: bold; }
+  .num small { font-size: 17px; color: var(--sub); font-weight: normal; margin-left: 8px; }
+  .tag {
+    font-size: 16px; padding: 4px 12px; border-radius: 999px;
+    border: 1.5px solid var(--ink); background: #fff;
+  }
+  .tag.p { background: #fff; }
+  .tag.d3 { background: var(--ink); color: var(--paper); }
+  .tag.d2 { background: #fff; border-style: dashed; }
+  .frame {
+    width: 339px; height: 603px; background: #fff;
+    border: 2px solid var(--ink); position: relative; overflow: hidden;
+  }
+  .frame svg { display: block; width: 100%; height: 100%; }
+  .scene { font-size: 21px; font-weight: bold; margin: 14px 0 6px; }
+  .nar {
+    font-size: 16px; line-height: 1.65; padding: 10px 12px;
+    background: #fff; border-left: 4px solid var(--ink); min-height: 132px;
+  }
+  .note { font-size: 14.5px; line-height: 1.6; color: var(--sub); margin-top: 8px; }
+  .timeline { display: flex; margin-top: 22px; height: 30px; font-size: 14px; }
+  .timeline div {
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--ink); border-right: none; background: #fff;
+  }
+  .timeline div:last-child { border-right: 1.5px solid var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="f">Claude Fable 5.2</span><span class="vs">と</span><span class="o">Opus 5.5</span><span class="vs">の違い</span>|絵コンテ</h1>
+  <div class="meta">60秒/縦 9:16/対象:一般AIユーザー<br>色:Fable=紫、Opus=オレンジ(全編で統一)</div>
+</header>
+
+<div class="row">
+
+  <!-- 1 -->
+  <div class="panel">
+    <div class="head"><div class="num">01<small>0:00–0:08</small></div><div class="tag p">人</div></div>
+    <div class="frame">
+      <svg viewBox="0 0 339 603" fill="none" stroke="#2b2a28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="339" height="603" fill="#faf8f3" stroke="none"/>
+        <!-- labels -->
+        <rect x="24" y="70" width="120" height="44" rx="8" fill="#ede6f6" stroke="#6a4c9c"/>
+        <text x="84" y="99" font-size="18" text-anchor="middle" fill="#6a4c9c" stroke="none" font-family="IPAPGothic">Fable 5.2</text>
+        <rect x="195" y="70" width="120" height="44" rx="8" fill="#fbe9dd" stroke="#d4733a"/>
+        <text x="255" y="99" font-size="18" text-anchor="middle" fill="#d4733a" stroke="none" font-family="IPAPGothic">Opus 5.5</text>
+        <!-- question -->
+        <text x="170" y="200" font-size="80" text-anchor="middle" fill="#2b2a28" stroke="none" font-family="IPAPGothic" font-weight="bold">?</text>
+        <!-- eye arrows -->
+        <path d="M128 150 q-20 -10 -30 -26" stroke-dasharray="5 6"/>
+        <path d="M211 150 q20 -10 30 -26" stroke-dasharray="5 6"/>
+        <!-- person -->
+        <circle cx="170" cy="300" r="52" fill="#fff"/>
+        <path d="M150 292 h6 M184 292 h6"/>
+        <path d="M156 326 q14 -6 28 0"/>
+        <path d="M100 470 q0 -100 70 -110 q70 10 70 110"/>
+        <!-- hand on cheek -->
+        <path d="M222 400 q20 -40 -2 -70 q-14 -8 -26 6"/>
+        <!-- desk + laptop -->
+        <path d="M20 470 h300"/>
+        <path d="M110 470 l14 -60 h92 l14 60"/>
+        <!-- zoom marks -->
+        <path d="M18 18 h28 M18 18 v28 M321 18 h-28 M321 18 v28 M18 585 h28 M18 585 v-28 M321 585 h-28 M321 585 v-28" stroke="#6d6a63"/>
+        <text x="170" y="545" font-size="34" text-anchor="middle" fill="#2b2a28" stroke="none" font-family="IPAPGothic" font-weight="bold">どっちを使う?</text>
+      </svg>
+    </div>
+    <div class="scene">つかみ</div>
+    <div class="nar">「Claudeの上位モデル、Fable 5.2とOpus 5.5。結局、どっちを使えばいいの?」</div>
+    <div class="note">胸から上のショット。視線が左右のラベルを行き来する。0:06でズームイン。</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="panel">
+    <div class="head"><div class="num">02<small>0:08–0:20</small></div><div class="tag d3">3D</div></div>
+    <div class="frame">
+      <svg viewBox="0 0 339 603" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="339" height="603" fill="#24212c" stroke="none"/>
+        <!-- floor -->
+        <ellipse cx="170" cy="500" rx="150" ry="26" stroke="#5a5566"/>
+        <!-- crystal tower (Fable) -->
+        <path d="M110 60 L150 150 L150 500 L70 500 L70 150 Z" fill="#4b3577" stroke="#c9b3ef"/>
+        <path d="M110 60 L110 500" stroke="#c9b3ef" stroke-width="1.5"/>
+        <path d="M70 150 L150 150" stroke="#c9b3ef" stroke-width="1.5"/>
+        <path d="M118 30 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#e7c86a" stroke="none"/>
+        <text x="110" y="540" font-size="17" text-anchor="middle" fill="#c9b3ef" stroke="none" font-family="IPAPGothic">Fable 5.2</text>
+        <!-- camera pan arrow -->
+        <path d="M40 470 L40 120" stroke="#8f8a9b" stroke-dasharray="6 6"/>
+        <path d="M32 132 L40 118 L48 132" stroke="#8f8a9b"/>
+        <text x="30" y="300" font-size="13" fill="#8f8a9b" stroke="none" font-family="IPAPGothic" transform="rotate(-90 30 300)">カメラ 下→上</text>
+        <!-- gear (Opus) -->
+        <g transform="translate(250 420)">
+          <circle r="46" fill="#a45526" stroke="#f3b58c"/>
+          <circle r="16" fill="#24212c" stroke="#f3b58c"/>
+          <g stroke="#f3b58c" fill="#a45526">
+            <rect x="-9" y="-62" width="18" height="18" rx="2"/>
+            <rect x="-9" y="44" width="18" height="18" rx="2"/>
+            <rect x="-62" y="-9" width="18" height="18" rx="2"/>
+            <rect x="44" y="-9" width="18" height="18" rx="2"/>
+            <rect x="-9" y="-62" width="18" height="18" rx="2" transform="rotate(45)"/>
+            <rect x="-9" y="44" width="18" height="18" rx="2" transform="rotate(45)"/>
+            <rect x="-62" y="-9" width="18" height="18" rx="2" transform="rotate(45)"/>
+            <rect x="44" y="-9" width="18" height="18" rx="2" transform="rotate(45)"/>
+          </g>
+          <path d="M-20 -78 a80 80 0 0 1 60 18" stroke="#f3b58c" stroke-dasharray="4 5"/>
+          <path d="M36 -66 l6 8 l-10 2" stroke="#f3b58c"/>
+        </g>
+        <text x="250" y="540" font-size="17" text-anchor="middle" fill="#f3b58c" stroke="none" font-family="IPAPGothic">Opus 5.5</text>
+        <text x="170" y="585" font-size="15" text-anchor="middle" fill="#bdb8c7" stroke="none" font-family="IPAPGothic">高さ=賢さ/回転=機敏さ</text>
+      </svg>
+    </div>
+    <div class="scene">位置づけ</div>
+    <div class="nar">「Fable 5.2は、Claudeで一番賢いモデル。難しい推論や、長時間の自動作業が得意です。Opus 5.5は、毎日の仕事を任せられる、標準の主力モデルです。」</div>
+    <div class="note">塔を下から見上げるパン → 歯車エンジンが軽快に回って登場 → 2つを並べた引きの画。</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="panel">
+    <div class="head"><div class="num">03<small>0:20–0:34</small></div><div class="tag d2">2D図</div></div>
+    <div class="frame">
+      <svg viewBox="0 0 339 603" fill="none" stroke="#2b2a28" stroke-width="2" font-family="IPAPGothic">
+        <rect x="0" y="0" width="339" height="603" fill="#ffffff" stroke="none"/>
+        <text x="24" y="56" font-size="22" font-weight="bold" fill="#2b2a28" stroke="none">API料金</text>
+        <text x="24" y="80" font-size="13" fill="#6d6a63" stroke="none">100万トークンあたり</text>
+        <!-- input -->
+        <text x="24" y="128" font-size="16" fill="#2b2a28" stroke="none">入力</text>
+        <rect x="24" y="140" width="120" height="30" fill="#6a4c9c" stroke="none"/>
+        <text x="152" y="161" font-size="16" fill="#6a4c9c" stroke="none">$8</text>
+        <rect x="24" y="178" width="60" height="30" fill="#d4733a" stroke="none"/>
+        <text x="92" y="199" font-size="16" fill="#d4733a" stroke="none">$4</text>
+        <!-- output -->
+        <text x="24" y="252" font-size="16" fill="#2b2a28" stroke="none">出力</text>
+        <rect x="24" y="264" width="290" height="30" fill="#6a4c9c" stroke="none"/>
+        <text x="300" y="285" font-size="16" fill="#fff" stroke="none" text-anchor="end">$40</text>
+        <rect x="24" y="302" width="145" height="30" fill="#d4733a" stroke="none"/>
+        <text x="177" y="323" font-size="16" fill="#d4733a" stroke="none">$20</text>
+        <!-- half label -->
+        <rect x="190" y="176" width="120" height="36" rx="18" fill="#fbe9dd" stroke="#d4733a"/>
+        <text x="250" y="200" font-size="17" font-weight="bold" text-anchor="middle" fill="#d4733a" stroke="none">Opus=半額</text>
+        <!-- legend -->
+        <rect x="24" y="360" width="14" height="14" fill="#6a4c9c" stroke="none"/>
+        <text x="44" y="372" font-size="14" fill="#2b2a28" stroke="none">Fable 5.2</text>
+        <rect x="130" y="360" width="14" height="14" fill="#d4733a" stroke="none"/>
+        <text x="150" y="372" font-size="14" fill="#2b2a28" stroke="none">Opus 5.5</text>
+        <!-- fast badge -->
+        <rect x="24" y="414" width="290" height="70" rx="12" fill="#fff7f1" stroke="#d4733a" stroke-width="2.5"/>
+        <path d="M58 428 l-14 24 h12 l-6 22 l20 -30 h-12 l8 -16 z" fill="#d4733a" stroke="none"/>
+        <text x="90" y="446" font-size="17" font-weight="bold" fill="#d4733a" stroke="none">高速モード</text>
+        <text x="90" y="470" font-size="15" fill="#2b2a28" stroke="none">最大 約2.5倍(Opus)</text>
+        <text x="300" y="400" font-size="12" text-anchor="end" fill="#6d6a63" stroke="none">0:29〜表示</text>
+        <!-- footnote -->
+        <path d="M24 540 h290" stroke="#cfc8ba" stroke-width="1"/>
+        <text x="24" y="564" font-size="12.5" fill="#6d6a63" stroke="none">※API従量料金。Claudeアプリの</text>
+        <text x="24" y="582" font-size="12.5" fill="#6d6a63" stroke="none">　月額プランとは別です</text>
+      </svg>
+    </div>
+    <div class="scene">価格と速さ</div>
+    <div class="nar">「料金は、Opusが半分。API料金で比べると、Fableの入力8ドルに対して、Opusは4ドル。さらにOpusには、約2.5倍速くなる高速モードもあります。」</div>
+    <div class="note">棒は左から0.5秒で伸ばす。出力の棒は少し遅らせて「半分」を2回見せる。</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="panel">
+    <div class="head"><div class="num">04<small>0:34–0:46</small></div><div class="tag d3">3D</div></div>
+    <div class="frame">
+      <svg viewBox="0 0 339 603" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="IPAPGothic">
+        <rect x="0" y="0" width="339" height="603" fill="#24212c" stroke="none"/>
+        <!-- background silhouettes -->
+        <path d="M80 60 L104 120 L104 260 L56 260 L56 120 Z" fill="#3a2d55" stroke="none"/>
+        <circle cx="262" cy="220" r="34" fill="#5c3720" stroke="none"/>
+        <!-- equal line -->
+        <path d="M40 222 H300" stroke="#e7c86a" stroke-dasharray="7 6"/>
+        <text x="170" y="210" font-size="30" text-anchor="middle" fill="#e7c86a" stroke="none" font-weight="bold">=</text>
+        <!-- book stacks -->
+        <g id="stackL">
+        </g>
+        <!-- left stack -->
+        <g stroke="#c9b3ef" fill="#4b3577">
+          <rect x="44" y="230" width="104" height="24" rx="3"/>
+          <rect x="50" y="254" width="96" height="24" rx="3"/>
+          <rect x="40" y="278" width="106" height="24" rx="3"/>
+          <rect x="48" y="302" width="100" height="24" rx="3"/>
+          <rect x="42" y="326" width="104" height="24" rx="3"/>
+          <rect x="46" y="350" width="102" height="24" rx="3"/>
+          <rect x="40" y="374" width="108" height="24" rx="3"/>
+          <rect x="44" y="398" width="104" height="24" rx="3"/>
+          <rect x="40" y="422" width="108" height="24" rx="3"/>
+          <rect x="46" y="446" width="100" height="24" rx="3"/>
+        </g>
+        <!-- right stack -->
+        <g stroke="#f3b58c" fill="#a45526">
+          <rect x="192" y="230" width="104" height="24" rx="3"/>
+          <rect x="196" y="254" width="96" height="24" rx="3"/>
+          <rect x="190" y="278" width="106" height="24" rx="3"/>
+          <rect x="194" y="302" width="100" height="24" rx="3"/>
+          <rect x="190" y="326" width="104" height="24" rx="3"/>
+          <rect x="194" y="350" width="102" height="24" rx="3"/>
+          <rect x="188" y="374" width="108" height="24" rx="3"/>
+          <rect x="192" y="398" width="104" height="24" rx="3"/>
+          <rect x="188" y="422" width="108" height="24" rx="3"/>
+          <rect x="194" y="446" width="100" height="24" rx="3"/>
+        </g>
+        <!-- particles -->
+        <g fill="#e7c86a" stroke="none">
+          <circle cx="96" cy="200" r="3"/><circle cx="88" cy="180" r="2.5"/><circle cx="100" cy="160" r="2"/>
+          <circle cx="244" cy="198" r="3"/><circle cx="252" cy="178" r="2.5"/><circle cx="258" cy="200" r="2"/>
+        </g>
+        <!-- build arrows -->
+        <path d="M24 470 V250" stroke="#8f8a9b" stroke-dasharray="5 6"/>
+        <path d="M17 262 L24 248 L31 262" stroke="#8f8a9b"/>
+        <text x="170" y="520" font-size="24" text-anchor="middle" fill="#ffffff" stroke="none" font-weight="bold">どちらも 約100万トークン</text>
+        <text x="170" y="552" font-size="16" text-anchor="middle" fill="#bdb8c7" stroke="none">長い資料を丸ごと読める</text>
+      </svg>
+    </div>
+    <div class="scene">共通点(100万トークン)</div>
+    <div class="nar">「共通点もあります。どちらも約100万トークン、長い資料を何冊分も一度に読み込めます。」</div>
+    <div class="note">本が下から積み上がり、頂上を「=」の線でつなぐ。最後に光の粒になってモデルに吸い込まれる。</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="panel">
+    <div class="head"><div class="num">05<small>0:46–1:00</small></div><div class="tag p">人</div></div>
+    <div class="frame">
+      <svg viewBox="0 0 339 603" fill="none" stroke="#2b2a28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="IPAPGothic">
+        <rect x="0" y="0" width="339" height="603" fill="#faf8f3" stroke="none"/>
+        <!-- top half: Opus quick work -->
+        <rect x="0" y="0" width="339" height="270" fill="#fdf1e8" stroke="none"/>
+        <text x="16" y="32" font-size="15" fill="#d4733a" stroke="none" font-weight="bold">0:46 毎日・速さ・コスト → Opus 5.5</text>
+        <circle cx="90" cy="120" r="34" fill="#fff"/>
+        <path d="M78 116 h5 M97 116 h5 M80 134 q10 8 20 0"/>
+        <path d="M44 240 q0 -70 46 -76 q46 6 46 76"/>
+        <path d="M150 240 l10 -70 h120 l10 70 z" fill="#fff"/>
+        <path d="M176 190 h80 M176 206 h60 M176 222 h70" stroke="#d4733a"/>
+        <path d="M270 70 l12 -12 M282 82 l16 -4 M262 60 l-2 -16" stroke="#d4733a"/>
+        <text x="270" y="120" font-size="14" fill="#d4733a" stroke="none">サクサク</text>
+        <!-- divider -->
+        <path d="M0 270 H339" stroke="#cfc8ba" stroke-width="1.5"/>
+        <!-- bottom half: Fable long task -->
+        <rect x="0" y="270" width="339" height="250" fill="#f1ecf8" stroke="none"/>
+        <text x="16" y="300" font-size="15" fill="#6a4c9c" stroke="none" font-weight="bold">0:51 難問・長時間 → Fable 5.2</text>
+        <!-- clock -->
+        <circle cx="80" cy="390" r="48" fill="#fff"/>
+        <path d="M80 390 V356 M80 390 L106 404"/>
+        <path d="M128 360 a52 52 0 0 1 4 40" stroke="#6a4c9c" stroke-dasharray="4 5"/>
+        <text x="80" y="462" font-size="13" text-anchor="middle" fill="#6a4c9c" stroke="none">早回し</text>
+        <!-- coffee -->
+        <path d="M170 380 h40 v40 q0 14 -14 14 h-12 q-14 0 -14 -14 z" fill="#fff"/>
+        <path d="M210 392 q14 0 14 12 q0 12 -14 12"/>
+        <path d="M182 368 q-4 -10 2 -18 M196 368 q-4 -10 2 -18" stroke="#6d6a63"/>
+        <!-- done doc -->
+        <rect x="240" y="350" width="70" height="90" rx="4" fill="#fff"/>
+        <path d="M254 372 h42 M254 388 h42 M254 404 h30"/>
+        <path d="M262 422 l8 8 l16 -18" stroke="#6a4c9c" stroke-width="3"/>
+        <text x="275" y="462" font-size="13" text-anchor="middle" fill="#6a4c9c" stroke="none">完成</text>
+        <!-- end -->
+        <text x="170" y="566" font-size="28" text-anchor="middle" fill="#2b2a28" stroke="none" font-weight="bold">目的で選ぼう</text>
+      </svg>
+    </div>
+    <div class="scene">使い分けと締め</div>
+    <div class="nar">「普段使い、速さ、コスト重視なら、Opus 5.5。難しい問題や、時間をかけた自律作業なら、Fable 5.2。じっくり数分考えることもあります。目的に合わせて選びましょう。」</div>
+    <div class="note">場面1と同じ人物で迷いを解決。最後はカメラに向かってうなずき、ラベルが並んでフェードアウト。</div>
+  </div>
+
+</div>
+
+<div class="timeline">
+  <div style="width:13.33%">0–8秒 人</div>
+  <div style="width:20%">8–20秒 3D</div>
+  <div style="width:23.33%">20–34秒 2D図</div>
+  <div style="width:20%">34–46秒 3D</div>
+  <div style="width:23.34%">46–60秒 人</div>
+</div>
+</body>
+</html>
